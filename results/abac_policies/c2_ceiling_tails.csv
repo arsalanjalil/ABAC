@@ -1,0 +1,7 @@
+label,support,log10_tail,tail,log10_hoeffding
+grid,36,-0.72,0.190551,-0.0782
+grid,200,-1.5939,0.0254734,-0.4343
+grid,1000,-5.6906,2.03897e-06,-2.1715
+edocument median permit-effect candidate,13,-0.3998,0.398277,-0.0282
+edocument median deny-effect candidate,412,-2.7743,0.00168144,-0.8946
+edocument max deny-effect candidate,199735,,,-433.719

@@ -1,0 +1,9 @@
+provenance,candidates,unsound,rate,ci_lo,ci_hi,cex_min,cex_max,policies
+explicit-restriction,23,16,0.6957,0.4708,0.8679,20,7665,edocument;workforce
+inferred-exclusivity,12,7,0.5833,0.2767,0.8483,4,605,edocument;healthcare;project-management;university;workforce
+inferred-necessity,11,5,0.4545,0.1675,0.7662,4,16,edocument;healthcare;project-management;university
+silence,2,1,0.5,0.0126,0.9874,4,4,healthcare
+repair,1,0,0.0,0.0,0.975,,,edocument
+ALL (excl. repairs),48,29,0.6042,0.4527,0.7423,,,aggregate
+mechanism stratum,23,16,0.6957,0.4708,0.8679,,,aggregate
+elicitation-error strata,25,13,0.52,0.3131,0.722,,,aggregate

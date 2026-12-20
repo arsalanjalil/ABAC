@@ -1,0 +1,13 @@
+elicitor,model,stratum,n,unsound,vacuous,rate,ci_lo,ci_hi
+R1,author,explicit-restriction,23,16,0,0.6957,0.4708,0.8679
+R1,author,other,25,13,0,0.52,0.3131,0.722
+R1,author,all,48,29,0,0.6042,0.4527,0.7423
+L1,Claude Opus 5.5,explicit-restriction,36,18,4,0.5,0.3292,0.6708
+L1,Claude Opus 5.5,other,0,0,0,,,
+L1,Claude Opus 5.5,all,36,18,4,0.5,0.3292,0.6708
+L2,Claude Sonnet 5.5,explicit-restriction,38,22,5,0.5789,0.4082,0.7369
+L2,Claude Sonnet 5.5,other,0,0,0,,,
+L2,Claude Sonnet 5.5,all,38,22,5,0.5789,0.4082,0.7369
+L3,Claude Haiku 5.5,explicit-restriction,35,23,3,0.6571,0.4779,0.8087
+L3,Claude Haiku 5.5,other,4,3,0,0.75,0.1941,0.9937
+L3,Claude Haiku 5.5,all,39,26,3,0.6667,0.4978,0.8091

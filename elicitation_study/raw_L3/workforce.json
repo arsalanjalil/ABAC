@@ -1,0 +1,267 @@
+[
+  {
+    "cid": "L3-WF1",
+    "prose": "Only helpdesk operators can create work orders that apply to active contracts of a Primary Tenant for which he/she is assigned responsible.",
+    "note": "Denies non-helpdesk-operators creating work orders on active primary-tenant contracts; tenant-assignment relation not in schema, omitted.",
+    "guards": [
+      {"kind":"action","value":["createAppointment","createOneTimeWorkOrder","createRecurrentWorkOrder"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"workOrder"},
+      {"kind":"resource","attr":"contractStatus","op":"eq","value":"active"},
+      {"kind":"resource","attr":"tenantType","op":"eq","value":"primary"},
+      {"kind":"user","attr":"position","op":"eq","value":"helpdeskOperator","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF2",
+    "prose": "Helpdesk operators can only modify or remove work orders that apply to active contracts of a Primary Tenant for which he/she is assigned responsible.",
+    "note": "Denies helpdesk operators modify/delete on work orders whose contract is not active; primary-tenant and assignment conditions not AND-able without weakening.",
+    "guards": [
+      {"kind":"action","value":["modify","delete"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"workOrder"},
+      {"kind":"resource","attr":"contractStatus","op":"eq","value":"active","negate":true},
+      {"kind":"user","attr":"position","op":"eq","value":"helpdeskOperator"}
+    ]
+  },
+  {
+    "cid": "L3-WF3",
+    "prose": "Only employees of the workforce team can access tasks.",
+    "note": "Access = any action, so no action guard; department workforce.",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"department","op":"eq","value":"workforce","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF4",
+    "prose": "Employees can only access tasks of customers which relate to their department.",
+    "note": "Cross department equality between user and resource; no action guard (any access).",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"cross","attr":"department","op":"=","rattr":"department","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF5",
+    "prose": "Employees can only access tasks of active projects/contracts.",
+    "note": "Denies task access where contractStatus is not active; no action guard.",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"resource","attr":"contractStatus","op":"eq","value":"active","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF6",
+    "prose": "Technicians can only view and complete tasks that are assigned to them.",
+    "note": "Cross uid = assignedTechnician, negated.",
+    "guards": [
+      {"kind":"action","value":["view","complete"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"position","op":"eq","value":"technician"},
+      {"kind":"cross","attr":"uid","op":"=","rattr":"assignedTechnician","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF7",
+    "prose": "Workforce Managers can view and complete all tasks assigned to a Technician for which they are assigned responsible.",
+    "note": "Scope restriction: denies view/complete on tasks whose assignedTechnician is not in managedStaff ('[' read as rattr element of attr set).",
+    "guards": [
+      {"kind":"action","value":["view","complete"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"position","op":"eq","value":"workforceManager"},
+      {"kind":"cross","attr":"managedStaff","op":"[","rattr":"assignedTechnician","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF8",
+    "prose": "A warehouse operator can only view or complete resource requests assigned to him/her.",
+    "note": "Cross uid = assignedEmployee, negated.",
+    "guards": [
+      {"kind":"action","value":["view","complete"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"resourceRequest"},
+      {"kind":"user","attr":"position","op":"eq","value":"warehouseOperator"},
+      {"kind":"cross","attr":"uid","op":"=","rattr":"assignedEmployee","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF9",
+    "prose": "Sales managers can only create one-time work orders.",
+    "note": "Denies recurrent work order creation by salesManager; appointments not denied (not stated).",
+    "guards": [
+      {"kind":"action","value":["createRecurrentWorkOrder"]},
+      {"kind":"user","attr":"position","op":"eq","value":"salesManager"}
+    ]
+  },
+  {
+    "cid": "L3-WF10",
+    "prose": "Only members of the Provisioning group can receive stock refill notifications.",
+    "note": "PowerProtection heading gives resource tenant powerProtection; stock refill notifications = stockRefillRequest type.",
+    "guards": [
+      {"kind":"action","value":["receive"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"stockRefillRequest"},
+      {"kind":"resource","attr":"tenant","op":"eq","value":"powerProtection"},
+      {"kind":"user","attr":"group","op":"eq","value":"provisioning","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF11",
+    "prose": "Members of Customer Support who are part of the Company Support group can only send one-time work orders.",
+    "note": "Literal sentence, no exception; the following sentence's exception is not included, so this is stricter than the policy's permits.",
+    "guards": [
+      {"kind":"action","value":["createRecurrentWorkOrder"]},
+      {"kind":"user","attr":"isCustomerSupport","op":"eq","value":"True"},
+      {"kind":"user","attr":"group","op":"eq","value":"companySupport"}
+    ]
+  },
+  {
+    "cid": "L3-WF12",
+    "prose": "Only Members of Customer Support who are part of the Residential Support group and are Maintenance Managers can create recurring work orders;",
+    "note": "Conjunctive X cannot be negated inside one AND clause; single conjunct (not maintenanceManager) used, a sound subset of the complement.",
+    "guards": [
+      {"kind":"action","value":["createRecurrentWorkOrder"]},
+      {"kind":"user","attr":"position","op":"eq","value":"maintenanceManager","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF13",
+    "prose": "the rest can only create one-time work orders.",
+    "note": "Same denial as the preceding sentence (recurrent creation by those outside the exception group); single-conjunct sound subset.",
+    "guards": [
+      {"kind":"action","value":["createRecurrentWorkOrder"]},
+      {"kind":"user","attr":"position","op":"eq","value":"maintenanceManager","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF14",
+    "prose": "Only members of Technician Support can receive stock refill notifications.",
+    "note": "TelCo heading gives resource tenant telco; Technician Support = group techSupport.",
+    "guards": [
+      {"kind":"action","value":["receive"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"stockRefillRequest"},
+      {"kind":"resource","attr":"tenant","op":"eq","value":"telco"},
+      {"kind":"user","attr":"group","op":"eq","value":"techSupport","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF15",
+    "prose": "Helpdesk Managers can only view work orders.",
+    "note": "Denies every action other than view on work orders for helpdeskManager.",
+    "guards": [
+      {"kind":"action","value":["view"],"negate":true},
+      {"kind":"resource","attr":"type","op":"eq","value":"workOrder"},
+      {"kind":"user","attr":"position","op":"eq","value":"helpdeskManager"}
+    ]
+  },
+  {
+    "cid": "L3-WF16",
+    "prose": "Helpdesk Managers can only view work orders created by Helpdesk Operators who are members of the team they are responsible for.",
+    "note": "Denies view of work orders whose createdBy is not in the manager's managedStaff ('[' read as rattr element of attr set); team mapped to managedStaff.",
+    "guards": [
+      {"kind":"action","value":["view"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"workOrder"},
+      {"kind":"user","attr":"position","op":"eq","value":"helpdeskManager"},
+      {"kind":"cross","attr":"managedStaff","op":"[","rattr":"createdBy","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF17",
+    "prose": "Only Technicians or Workforce Managers can access tasks.",
+    "note": "Access = any action; position in technician or workforceManager. Heading scope not added.",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"position","op":"in","value":["technician","workforceManager"],"negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF18",
+    "prose": "Employees of a Workforce Supplier can only access tasks of customers which relate to their department.",
+    "note": "Provider externalWorkforceSupplier named in sentence; cross department equality, negated.",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"provider","op":"eq","value":"externalWorkforceSupplier"},
+      {"kind":"cross","attr":"department","op":"=","rattr":"department","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF19",
+    "prose": "Employees of a Workforce Supplier can only access tasks of active projects/contracts.",
+    "note": "Provider externalWorkforceSupplier named in sentence; contractStatus not active denied.",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"provider","op":"eq","value":"externalWorkforceSupplier"},
+      {"kind":"resource","attr":"contractStatus","op":"eq","value":"active","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF20",
+    "prose": "Technicians can only view and complete tasks that are assigned to them.",
+    "note": "Same sentence as Rule 7 (repeated in Workforce Supplier section); no provider scope added.",
+    "guards": [
+      {"kind":"action","value":["view","complete"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"position","op":"eq","value":"technician"},
+      {"kind":"cross","attr":"uid","op":"=","rattr":"assignedTechnician","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF21",
+    "prose": "Workforce Managers can view and complete all tasks assigned to a Technician for whom they are responsible.",
+    "note": "Scope restriction via managedStaff, as in L3-WF7.",
+    "guards": [
+      {"kind":"action","value":["view","complete"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"position","op":"eq","value":"workforceManager"},
+      {"kind":"cross","attr":"managedStaff","op":"[","rattr":"assignedTechnician","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF22",
+    "prose": "Only Technicians or Workforce Managers can access tasks.",
+    "note": "Same sentence as Rule 23 (repeated under Subcontractor); access = any action.",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"position","op":"in","value":["technician","workforceManager"],"negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF23",
+    "prose": "Employees of a Workforce Supplier can only access tasks of customers which relate to their department.",
+    "note": "Sentence names Workforce Supplier though under Subcontractor heading; literal provider externalWorkforceSupplier kept.",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"provider","op":"eq","value":"externalWorkforceSupplier"},
+      {"kind":"cross","attr":"department","op":"=","rattr":"department","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF24",
+    "prose": "Employees of a Workforce Supplier can only access tasks of active projects/contracts.",
+    "note": "Literal provider externalWorkforceSupplier kept, as in L3-WF23.",
+    "guards": [
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"provider","op":"eq","value":"externalWorkforceSupplier"},
+      {"kind":"resource","attr":"contractStatus","op":"eq","value":"active","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF25",
+    "prose": "Technicians can only view and complete tasks that are assigned to them.",
+    "note": "Same sentence as Rule 7 and Rule 24.",
+    "guards": [
+      {"kind":"action","value":["view","complete"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"position","op":"eq","value":"technician"},
+      {"kind":"cross","attr":"uid","op":"=","rattr":"assignedTechnician","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-WF26",
+    "prose": "Workforce Managers can view and complete all tasks assigned to a Technician in their team.",
+    "note": "Team mapped to managedStaff (staff assigned to a manager), as in L3-WF7.",
+    "guards": [
+      {"kind":"action","value":["view","complete"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"task"},
+      {"kind":"user","attr":"position","op":"eq","value":"workforceManager"},
+      {"kind":"cross","attr":"managedStaff","op":"[","rattr":"assignedTechnician","negate":true}
+    ]
+  }
+]

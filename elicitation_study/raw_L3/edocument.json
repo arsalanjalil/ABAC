@@ -1,0 +1,122 @@
+[
+  {
+    "cid": "L3-ED1",
+    "prose": "An Unregistered Receiver can only view documents sent to them.",
+    "note": "Unregistered = registered False; view denied unless uid is in recipients (cross op ] read as element-of).",
+    "guards": [
+      {"kind":"action","value":["view"]},
+      {"kind":"user","attr":"registered","op":"eq","value":"False"},
+      {"kind":"cross","attr":"uid","op":"]","rattr":"recipients","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED2",
+    "prose": "Application admins can view documents that are not confidential.",
+    "note": "Scope restriction read as prohibiting admin view of confidential documents.",
+    "guards": [
+      {"kind":"action","value":["view"]},
+      {"kind":"user","attr":"role","op":"eq","value":"admin"},
+      {"kind":"resource","attr":"isConfidential","op":"eq","value":"True"}
+    ]
+  },
+  {
+    "cid": "L3-ED3",
+    "prose": "Only members of the sales department can send, view, or search invoices.",
+    "note": "Sales dept taken as largeBankSales (Large Bank section; schema value list truncated in file).",
+    "guards": [
+      {"kind":"action","value":["send","view","search"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"invoice"},
+      {"kind":"user","attr":"department","op":"eq","value":"largeBankSales","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED4",
+    "prose": "Only members of the ICT department can send banking notes and view their status.",
+    "note": "ICT = largeBankICT; 'view their status' mapped to readMetaInfo; 'send' kept as send.",
+    "guards": [
+      {"kind":"action","value":["send","readMetaInfo"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"bankingNote"},
+      {"kind":"user","attr":"department","op":"eq","value":"largeBankICT","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED5",
+    "prose": "Only employees responsible for payrolling can send and view paychecks.",
+    "note": "Only the payrollingPermissions conjunct is a single guard; the employee conjunct is omitted (sound subset).",
+    "guards": [
+      {"kind":"action","value":["send","view"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"paycheck"},
+      {"kind":"user","attr":"payrollingPermissions","op":"eq","value":"True","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED6",
+    "prose": "Only sales department members can send sales offers.",
+    "note": "Sales = largeBankSales; type salesOffer.",
+    "guards": [
+      {"kind":"action","value":["send"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"salesOffer"},
+      {"kind":"user","attr":"department","op":"eq","value":"largeBankSales","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED7",
+    "prose": "Only the bank office manager can send documents.",
+    "note": "Bank office manager = position officeManager; no resource guard since documents are unrestricted.",
+    "guards": [
+      {"kind":"action","value":["send"]},
+      {"kind":"user","attr":"position","op":"eq","value":"officeManager","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED8",
+    "prose": "Audit department members can read all invoices, offers, and documents except those containing personal information.",
+    "note": "Exception read as prohibiting largeBankAudit members from viewing personal-info documents.",
+    "guards": [
+      {"kind":"action","value":["view"]},
+      {"kind":"user","attr":"department","op":"eq","value":"largeBankAudit"},
+      {"kind":"resource","attr":"containsPersonalInfo","op":"eq","value":"True"}
+    ]
+  },
+  {
+    "cid": "L3-ED9",
+    "prose": "Only the secretary and office director can read documents sent to the bank office.",
+    "note": "Bank office = largeBankOffice1-10 (all shown in schema); read = view; secretary/director = positions.",
+    "guards": [
+      {"kind":"action","value":["view"]},
+      {"kind":"resource","attr":"office","op":"in","value":["largeBankOffice1","largeBankOffice10","largeBankOffice2","largeBankOffice3","largeBankOffice4","largeBankOffice5","largeBankOffice6","largeBankOffice7","largeBankOffice8","largeBankOffice9"]},
+      {"kind":"user","attr":"position","op":"in","value":["secretary","director"],"negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED10",
+    "prose": "Only secretary members can read invoices.",
+    "note": "Secretary = position secretary; type invoice; ICT Provider heading not added as a guard.",
+    "guards": [
+      {"kind":"action","value":["view"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"invoice"},
+      {"kind":"user","attr":"position","op":"eq","value":"secretary","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED11",
+    "prose": "Only members of the HR department can send contracts.",
+    "note": "Under Europe Region heading, HR department = europeRegionHR; type contract.",
+    "guards": [
+      {"kind":"action","value":["send"]},
+      {"kind":"resource","attr":"type","op":"eq","value":"contract"},
+      {"kind":"user","attr":"department","op":"eq","value":"europeRegionHR","negate":true}
+    ]
+  },
+  {
+    "cid": "L3-ED12",
+    "prose": "Registered Private Receivers can only read documents they received.",
+    "note": "Registered private receiver = tenant privateReceiver and registered True; denied unless uid in recipients.",
+    "guards": [
+      {"kind":"action","value":["view"]},
+      {"kind":"user","attr":"tenant","op":"eq","value":"privateReceiver"},
+      {"kind":"user","attr":"registered","op":"eq","value":"True"},
+      {"kind":"cross","attr":"uid","op":"]","rattr":"recipients","negate":true}
+    ]
+  }
+]

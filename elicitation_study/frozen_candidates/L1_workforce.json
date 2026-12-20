@@ -1,0 +1,1152 @@
+{
+  "frozen_utc": "2026-10-22T13:58:24.793012+00:00",
+  "meta": {
+    "elicitor": "L1",
+    "provider": "isolated agent (Claude Code subagent)",
+    "model": "Claude Opus 5.5",
+    "policy": "workforce",
+    "packet_sha256": "08a4c8e308c445f7f5be3b729ecf5b0bae3751b408c479bf74e2e773a73a72f4",
+    "prompt_sha256": "78334f74c50cac90146cd7d9e934e53c599220d52a9593ad87a932784cacf245",
+    "raw_sha256": "8e8b641598efd64f6134b672c19f452dac48f4fb28b554123d02fb0cb8cd4047",
+    "n_items_returned": 22,
+    "n_clauses_parsed": 22
+  },
+  "clauses": [
+    {
+      "cid": "L1-WF1",
+      "policy": "workforce",
+      "prose": "Only helpdesk operators can create work orders that apply to active contracts of a Primary Tenant for which he/she is assigned responsible.",
+      "elicitor": "L1",
+      "note": "eWorkforce Helpdesk section (provider eWorkforce); deny creating work orders on active primary-tenant contracts unless position is helpdeskOperator.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "eWorkforce",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "workOrder",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "contractStatus",
+          "op": "in",
+          "value": "active",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "tenantType",
+          "op": "in",
+          "value": "primary",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "helpdeskOperator",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "bd4ea1d130f0ad1f"
+    },
+    {
+      "cid": "L1-WF2",
+      "policy": "workforce",
+      "prose": "Helpdesk operators can only modify or remove work orders that apply to active contracts of a Primary Tenant for which he/she is assigned responsible.",
+      "elicitor": "L1",
+      "note": "eWorkforce helpdesk operators (provider eWorkforce); modify/delete denied when the work order's tenant is not the operator's assignedTenant.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "delete",
+            "modify"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "eWorkforce",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "helpdeskOperator",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "workOrder",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "assignedTenant",
+          "op": "=",
+          "value": null,
+          "rattr": "tenant",
+          "negate": true
+        }
+      ],
+      "fingerprint": "defcdc956b96e926"
+    },
+    {
+      "cid": "L1-WF3",
+      "policy": "workforce",
+      "prose": "Only employees of the workforce team can access tasks.",
+      "elicitor": "L1",
+      "note": "eWorkforce Internal Workforce (provider eWorkforce); any action on a task denied unless user department is workforce.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "eWorkforce",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "in",
+          "value": "workforce",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "88bc5ed10a70435f"
+    },
+    {
+      "cid": "L1-WF4",
+      "policy": "workforce",
+      "prose": "Employees can only access tasks of customers which relate to their department.",
+      "elicitor": "L1",
+      "note": "eWorkforce Internal Workforce (provider eWorkforce); any action on a task whose department differs from the user's department is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "eWorkforce",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "department",
+          "op": "=",
+          "value": null,
+          "rattr": "department",
+          "negate": true
+        }
+      ],
+      "fingerprint": "15eded4b138f7afe"
+    },
+    {
+      "cid": "L1-WF5",
+      "policy": "workforce",
+      "prose": "Employees can only access tasks of active projects/contracts.",
+      "elicitor": "L1",
+      "note": "eWorkforce Internal Workforce (provider eWorkforce); any action on a task whose contractStatus is not active is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "eWorkforce",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "contractStatus",
+          "op": "in",
+          "value": "active",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "296e0401fc1ec666"
+    },
+    {
+      "cid": "L1-WF6",
+      "policy": "workforce",
+      "prose": "Technicians can only view and complete tasks that are assigned to them.",
+      "elicitor": "L1",
+      "note": "eWorkforce Internal Workforce technicians (provider eWorkforce); any action on a task not assigned to them is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "eWorkforce",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "technician",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "assignedTechnician",
+          "negate": true
+        }
+      ],
+      "fingerprint": "a1acd8ffcb6b4f3c"
+    },
+    {
+      "cid": "L1-WF7",
+      "policy": "workforce",
+      "prose": "A warehouse operator can only view or complete resource requests assigned to him/her.",
+      "elicitor": "L1",
+      "note": "Any warehouse operator (only section that covers them, so no provider guard); any action on a resourceRequest whose assignedEmployee is not the user is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "warehouseOperator",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "resourceRequest",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "assignedEmployee",
+          "negate": true
+        }
+      ],
+      "fingerprint": "1f5ca35ce09f11e9"
+    },
+    {
+      "cid": "L1-WF8",
+      "policy": "workforce",
+      "prose": "Sales managers can only create one-time work orders.",
+      "elicitor": "L1",
+      "note": "PowerProtection section (provider powerProtection); sales managers denied createRecurrentWorkOrder.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "createRecurrentWorkOrder"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "powerProtection",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "salesManager",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "022361347423b823"
+    },
+    {
+      "cid": "L1-WF9",
+      "policy": "workforce",
+      "prose": "Only members of the Provisioning group can receive stock refill notifications.",
+      "elicitor": "L1",
+      "note": "PowerProtection section (provider powerProtection); deny receive of stockRefillRequest unless group is provisioning.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "receive"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "powerProtection",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "stockRefillRequest",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "group",
+          "op": "in",
+          "value": "provisioning",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "df49911fe1c03e98"
+    },
+    {
+      "cid": "L1-WF10",
+      "policy": "workforce",
+      "prose": "Members of Customer Support who are part of the Company Support group can only send one-time work orders. They can also create recurring work orders if they are Sales Managers or Maintenance Managers.",
+      "elicitor": "L1",
+      "note": "TelCo (provider telco) customer-support companySupport members denied createRecurrentWorkOrder unless salesManager or maintenanceManager (exception stated in the next sentence of the same rule).",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "createRecurrentWorkOrder"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "telco",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "isCustomerSupport",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "group",
+          "op": "in",
+          "value": "companySupport",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": [
+            "maintenanceManager",
+            "salesManager"
+          ],
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "8f959581c3ee4641"
+    },
+    {
+      "cid": "L1-WF11",
+      "policy": "workforce",
+      "prose": "Only Members of Customer Support who are part of the Residential Support group and are Maintenance Managers can create recurring work orders; the rest can only create one-time work orders.",
+      "elicitor": "L1",
+      "note": "TelCo (provider telco); 'the rest' read as the rest of the residentialSupport group (keeps Rule 17's companySupport exception intact); residentialSupport members who are not maintenanceManager are denied createRecurrentWorkOrder.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "createRecurrentWorkOrder"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "telco",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "group",
+          "op": "in",
+          "value": "residentialSupport",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "maintenanceManager",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "7d1873113831ee48"
+    },
+    {
+      "cid": "L1-WF12",
+      "policy": "workforce",
+      "prose": "Only members of Technician Support can receive stock refill notifications.",
+      "elicitor": "L1",
+      "note": "TelCo section (provider telco); deny receive of stockRefillRequest unless group is techSupport.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "receive"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "telco",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "stockRefillRequest",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "group",
+          "op": "in",
+          "value": "techSupport",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "432b0011577b8208"
+    },
+    {
+      "cid": "L1-WF13",
+      "policy": "workforce",
+      "prose": "Helpdesk Managers can only view work orders.",
+      "elicitor": "L1",
+      "note": "Helpdesk managers denied every action other than view.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "helpdeskManager",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "9db53bb73d68642e"
+    },
+    {
+      "cid": "L1-WF14",
+      "policy": "workforce",
+      "prose": "Helpdesk Managers can only view work orders created by Helpdesk Operators who are members of the team they are responsible for.",
+      "elicitor": "L1",
+      "note": "Helpdesk managers denied any action on a work order whose createdBy is not in their managedStaff.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "helpdeskManager",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "workOrder",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "managedStaff",
+          "op": "]",
+          "value": null,
+          "rattr": "createdBy",
+          "negate": true
+        }
+      ],
+      "fingerprint": "3ea57db6df0cee77"
+    },
+    {
+      "cid": "L1-WF15",
+      "policy": "workforce",
+      "prose": "Only Technicians or Workforce Managers can access tasks.",
+      "elicitor": "L1",
+      "note": "Workforce Supplier section (provider externalWorkforceSupplier); any action on a task denied unless position is technician or workforceManager.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "externalWorkforceSupplier",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": [
+            "technician",
+            "workforceManager"
+          ],
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "6da1689a371b530e"
+    },
+    {
+      "cid": "L1-WF16",
+      "policy": "workforce",
+      "prose": "Employees of a Workforce Supplier can only access tasks of customers which relate to their department.",
+      "elicitor": "L1",
+      "note": "Provider externalWorkforceSupplier; any action on a task whose department differs from the user's department is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "externalWorkforceSupplier",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "department",
+          "op": "=",
+          "value": null,
+          "rattr": "department",
+          "negate": true
+        }
+      ],
+      "fingerprint": "540de2e773551291"
+    },
+    {
+      "cid": "L1-WF17",
+      "policy": "workforce",
+      "prose": "Employees of a Workforce Supplier can only access tasks of active projects/contracts.",
+      "elicitor": "L1",
+      "note": "Provider externalWorkforceSupplier; any action on a task whose contractStatus is not active is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "externalWorkforceSupplier",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "contractStatus",
+          "op": "in",
+          "value": "active",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "7de7a7662a1c4a7d"
+    },
+    {
+      "cid": "L1-WF18",
+      "policy": "workforce",
+      "prose": "Technicians can only view and complete tasks that are assigned to them.",
+      "elicitor": "L1",
+      "note": "Workforce Supplier technicians (provider externalWorkforceSupplier); any action on a task not assigned to them is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "externalWorkforceSupplier",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "technician",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "assignedTechnician",
+          "negate": true
+        }
+      ],
+      "fingerprint": "149802d616e53ff7"
+    },
+    {
+      "cid": "L1-WF19",
+      "policy": "workforce",
+      "prose": "Only Technicians or Workforce Managers can access tasks.",
+      "elicitor": "L1",
+      "note": "Subcontractor section (provider subcontractor); any action on a task denied unless position is technician or workforceManager.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "subcontractor",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": [
+            "technician",
+            "workforceManager"
+          ],
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "6b613449074b5fa2"
+    },
+    {
+      "cid": "L1-WF20",
+      "policy": "workforce",
+      "prose": "Employees of a Workforce Supplier can only access tasks of customers which relate to their department.",
+      "elicitor": "L1",
+      "note": "Subcontractor section, but the text names Workforce Supplier, so both providers are covered; any action on a task whose department differs from the user's is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": [
+            "externalWorkforceSupplier",
+            "subcontractor"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "department",
+          "op": "=",
+          "value": null,
+          "rattr": "department",
+          "negate": true
+        }
+      ],
+      "fingerprint": "80b77bcf20371462"
+    },
+    {
+      "cid": "L1-WF21",
+      "policy": "workforce",
+      "prose": "Employees of a Workforce Supplier can only access tasks of active projects/contracts.",
+      "elicitor": "L1",
+      "note": "Subcontractor section, but the text names Workforce Supplier, so both providers are covered; any action on a task whose contractStatus is not active is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": [
+            "externalWorkforceSupplier",
+            "subcontractor"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "contractStatus",
+          "op": "in",
+          "value": "active",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "4c5c1e9a3d5e648b"
+    },
+    {
+      "cid": "L1-WF22",
+      "policy": "workforce",
+      "prose": "Technicians can only view and complete tasks that are assigned to them.",
+      "elicitor": "L1",
+      "note": "Subcontractor technicians (provider subcontractor); any action on a task not assigned to them is denied.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "createAppointment",
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder",
+            "delete",
+            "markComplete",
+            "modify",
+            "receive",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "provider",
+          "op": "in",
+          "value": "subcontractor",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "technician",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "assignedTechnician",
+          "negate": true
+        }
+      ],
+      "fingerprint": "5512076f3e982911"
+    }
+  ]
+}

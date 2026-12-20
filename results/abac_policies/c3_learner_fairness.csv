@@ -1,0 +1,5 @@
+variant,mean_threshold,learner_macroF1,hybrid_macroF1,m_grant,r_C,l_C,contrast,lo,hi,contrast_FP,FP_lo,FP_hi,favours_rules,favours_rules_FNG_only
+default,0.5,0.587,0.8685,0.2385,0.01245,0.87424,-0.86178,-0.87994,-0.84292,0.12497,0.10917,0.1417,False,True
+balanced,0.5,0.5474,0.5592,0.2385,0.01245,0.03943,-0.02698,-0.03468,-0.01933,-0.10786,-0.12584,-0.09073,True,True
+tuned,0.2549,0.7087,0.7369,0.2385,0.01245,0.19274,-0.18029,-0.21725,-0.14282,0.02805,0.00994,0.0463,False,True
+balanced+tuned,0.5819,0.699,0.7295,0.2385,0.01245,0.20948,-0.19703,-0.23696,-0.16049,0.03346,0.01704,0.05023,False,True

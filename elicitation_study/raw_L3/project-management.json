@@ -1,0 +1,11 @@
+[
+  {
+    "cid": "L3-PM1",
+    "prose": "Specifiying if the task involves proprietary information, which is accessible only to employees (not contractors).",
+    "note": "Attribute-description sentence; proprietary resources denied to non-employees (isEmployee False), all actions.",
+    "guards": [
+      {"kind":"resource","attr":"proprietary","op":"eq","value":"True"},
+      {"kind":"user","attr":"isEmployee","op":"eq","value":"True","negate":true}
+    ]
+  }
+]

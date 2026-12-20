@@ -1,0 +1,96 @@
+elicitor,policy,cid,stratum,source_rule,source_section,counterexamples,cross_section_frac,cross_subsection_frac,own_rule_frac,granting_rules,granting_sections
+R1,healthcare,HC1,inferred-exclusivity,1,Rules for health records,9,0.0,0.0,0.0,2,Rules for health records
+R1,healthcare,HC2,inferred-necessity,1,Rules for health records,9,0.0,0.0,0.0,2,Rules for health records
+R1,healthcare,HC3,inferred-necessity,3,Rules for health records,4,0.0,0.0,0.0,4,Rules for health records
+R1,healthcare,HC4,inferred-exclusivity,5,Rules for health record items,6,0.0,0.0,0.0,6,Rules for health record items
+R1,healthcare,HC5,inferred-necessity,6,Rules for health record items,8,0.0,0.0,0.0,5,Rules for health record items
+R1,healthcare,HC6,silence,6,Rules for health record items,4,0.0,0.0,0.0,5,Rules for health record items
+R1,healthcare,HC7,inferred-necessity,2,Rules for health records,8,0.0,0.0,0.0,1,Rules for health records
+R1,university,UN1,inferred-exclusivity,4,Rules for rosters,4,0.0,0.0,0.0,5,Rules for rosters
+R1,university,UN2,inferred-exclusivity,8,Rules for transcripts,20,0.0,0.0,0.0,6 7,Rules for transcripts
+R1,university,UN7,inferred-exclusivity,7,Rules for transcripts,30,0.0,0.0,0.0,6 8,Rules for transcripts
+R1,project-management,PM4,inferred-necessity,4,,16,,,,5,
+R1,project-management,PM6,inferred-exclusivity,5,,8,,,,4,
+R1,edocument,ED1,explicit-restriction,7,Large Bank,6489,0.7787,1.0,0.0,1 2 3 4 5 6 11 12 14 15 16 17 18 23 24 25,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | Local Bank Offices | NewsAgency | Registered Private Receivers | Reseller | eDocs
+R1,edocument,ED2,explicit-restriction,8,Large Bank,1706,0.4771,1.0,0.0,1 3 4 5 6 11 15 23 25,Large Bank | Local Bank Offices | Registered Private Receivers | Reseller | eDocs
+R1,edocument,ED3,explicit-restriction,9,Large Bank,1774,0.7649,1.0,0.0,1 3 4 5 6 11 15 18 23 25,Large Bank | Local Bank Offices | NewsAgency | Registered Private Receivers | Reseller | eDocs
+R1,edocument,ED4,explicit-restriction,10,Large Bank,782,0.0,1.0,0.0,11,Large Bank
+R1,edocument,ED5,explicit-restriction,13,Large Bank Leasing,835,1.0,1.0,0.0,1 3 4 5 6 15 23 25,Large Bank | Local Bank Offices | Registered Private Receivers | Reseller | eDocs
+R1,edocument,ED6,explicit-restriction,19,Europe Region,495,1.0,1.0,0.0,11,Large Bank
+R1,edocument,ED7,explicit-restriction,17,ICT Provider,3681,1.0,1.0,0.0,1 3 4 5 6 7 12 15 16 18 22 23 25,Car Leaser | Large Bank | Local Bank Offices | London Office | NewsAgency | Registered Private Receivers | Reseller | eDocs
+R1,edocument,ED8,explicit-restriction,1,eDocs,543,1.0,1.0,0.0,7 8 9 10 14 19 20 21 24,Europe Region | Large Bank | Large Bank Leasing | London Office | Reseller
+R1,edocument,ED11,explicit-restriction,12,Large Bank,942,0.9682,1.0,0.0,1 9 18 25,Large Bank | NewsAgency | Registered Private Receivers | eDocs
+R1,edocument,ED14,explicit-restriction,11,Large Bank,2432,0.0,1.0,0.0,7 8 9 10,Large Bank
+R1,edocument,ED15,explicit-restriction,15,Local Bank Offices,559,1.0,1.0,0.0,3 4 22,London Office | eDocs
+R1,edocument,ED16,explicit-restriction,23,Reseller,837,1.0,1.0,0.0,3 4,eDocs
+R1,edocument,ED17,inferred-exclusivity,2,eDocs,605,1.0,1.0,0.0,8,Large Bank
+R1,workforce,WF1,explicit-restriction,15,PowerProtection,20,1.0,1.0,0.0,19,TelCo
+R1,workforce,WF4,explicit-restriction,7,eWorkforce,7665,0.4401,0.4401,0.0,5 6 23 26,Subcontractor | Workforce Supplier | eWorkforce
+R1,workforce,WF6,explicit-restriction,6,eWorkforce,2613,0.0367,0.0367,0.0,5 7 8 24 25 27 28,Subcontractor | Workforce Supplier | eWorkforce
+R1,workforce,WF10,explicit-restriction,12,PowerProtection,20,1.0,1.0,0.0,17,TelCo
+L1,edocument,L1-ED1,explicit-restriction,1,eDocs,352,1.0,1.0,0.0,16 17,Car Leaser | ICT Provider
+L1,edocument,L1-ED3,explicit-restriction,7,Large Bank,1314,0.8455,1.0,0.0,2 3 4 5 6 11 12 14 15 16 17 18 21 24,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | Local Bank Offices | London Office | NewsAgency | Reseller | eDocs
+L1,edocument,L1-ED4,explicit-restriction,8,Large Bank,397,0.6071,1.0,0.0,3 4 5 6 11 15,Large Bank | Local Bank Offices | eDocs
+L1,edocument,L1-ED5,explicit-restriction,9,Large Bank,182,0.8352,1.0,0.0,3 4 5 6 11 15 18,Large Bank | Local Bank Offices | NewsAgency | eDocs
+L1,edocument,L1-ED6,explicit-restriction,10,Large Bank,136,0.0,1.0,0.0,11,Large Bank
+L1,edocument,L1-ED7,explicit-restriction,11,Large Bank,1350,0.4904,0.7037,0.2963,7 8 9 10 11 14 19 20 21 24,Europe Region | Large Bank | Large Bank Leasing | London Office | Reseller
+L1,edocument,L1-ED8,explicit-restriction,13,Large Bank Leasing,231,1.0,1.0,0.0,3 4 15,Local Bank Offices | eDocs
+L1,edocument,L1-ED9,explicit-restriction,14,Large Bank Leasing,448,0.5781,0.5781,0.4219,11 14 24,Large Bank | Large Bank Leasing | Reseller
+L1,edocument,L1-ED10,explicit-restriction,15,Local Bank Offices,1848,1.0,1.0,0.0,3 4 5 6 7 9 12 13 16 17 18,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | NewsAgency | eDocs
+L1,edocument,L1-ED11,explicit-restriction,17,ICT Provider,156,1.0,1.0,0.0,1 4 7 12 16 18,Car Leaser | Large Bank | NewsAgency | eDocs
+L1,edocument,L1-ED12,explicit-restriction,19,Europe Region,456,1.0,1.0,0.0,11 20,Large Bank | London Office
+L1,project-management,L1-PM1,explicit-restriction,,,4,,,,3,
+L1,workforce,L1-WF5,explicit-restriction,6,eWorkforce,2517,0.0,0.0,0.0,5 7 8,eWorkforce
+L1,workforce,L1-WF6,explicit-restriction,24,Workforce Supplier,4292,1.0,1.0,0.0,5 6,eWorkforce
+L1,workforce,L1-WF17,explicit-restriction,23,Workforce Supplier,44,0.0,1.0,0.0,24 25,Workforce Supplier
+L1,workforce,L1-WF18,explicit-restriction,24,Workforce Supplier,1815,0.0,1.0,0.0,23,Workforce Supplier
+L1,workforce,L1-WF21,explicit-restriction,23,Workforce Supplier,96,0.5417,1.0,0.0,24 25 27 28,Subcontractor | Workforce Supplier
+L1,workforce,L1-WF22,explicit-restriction,24,Workforce Supplier,1558,1.0,1.0,0.0,26,Subcontractor
+L2,edocument,L2-ED1a,explicit-restriction,1,eDocs,4587,0.1757,1.0,0.0,3 4 6 7 9 12 13 16 17 18 22,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | London Office | NewsAgency | eDocs
+L2,edocument,L2-ED1b,explicit-restriction,1,eDocs,830,0.7831,1.0,0.0,2 7 8 9 10 14 19 20 21 24,Europe Region | Large Bank | Large Bank Leasing | London Office | Reseller | eDocs
+L2,edocument,L2-ED7,explicit-restriction,7,Large Bank,908,0.7764,1.0,0.0,2 3 4 5 6 11 12 14 15 16 17 18 24,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | Local Bank Offices | NewsAgency | Reseller | eDocs
+L2,edocument,L2-ED8,explicit-restriction,8,Large Bank,397,0.6071,1.0,0.0,3 4 5 6 11 15,Large Bank | Local Bank Offices | eDocs
+L2,edocument,L2-ED9,explicit-restriction,9,Large Bank,182,0.8352,1.0,0.0,3 4 5 6 11 15 18,Large Bank | Local Bank Offices | NewsAgency | eDocs
+L2,edocument,L2-ED10,explicit-restriction,10,Large Bank,136,0.0,1.0,0.0,11,Large Bank
+L2,edocument,L2-ED11,explicit-restriction,11,Large Bank,1350,0.4904,0.7037,0.2963,7 8 9 10 11 14 19 20 21 24,Europe Region | Large Bank | Large Bank Leasing | London Office | Reseller
+L2,edocument,L2-ED13,explicit-restriction,13,Large Bank Leasing,231,1.0,1.0,0.0,3 4 15,Local Bank Offices | eDocs
+L2,edocument,L2-ED14,explicit-restriction,14,Large Bank Leasing,448,0.5781,0.5781,0.4219,11 14 24,Large Bank | Large Bank Leasing | Reseller
+L2,edocument,L2-ED15,explicit-restriction,15,Local Bank Offices,1848,1.0,1.0,0.0,3 4 5 6 7 9 12 13 16 17 18,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | NewsAgency | eDocs
+L2,edocument,L2-ED17,explicit-restriction,17,ICT Provider,148,0.9595,0.9595,0.0405,1 4 7 12 16 17 18,Car Leaser | ICT Provider | Large Bank | NewsAgency | eDocs
+L2,edocument,L2-ED19,explicit-restriction,19,Europe Region,132,1.0,1.0,0.0,11,Large Bank
+L2,workforce,L2-WF2a,explicit-restriction,2,eWorkforce,525,1.0,1.0,0.0,21,Helpdesk Supplier
+L2,workforce,L2-WF2b,explicit-restriction,2,eWorkforce,420,1.0,1.0,0.0,21,Helpdesk Supplier
+L2,workforce,L2-WF6b,explicit-restriction,6,eWorkforce,2613,0.0367,0.0367,0.0,5 7 8 24 25 27 28,Subcontractor | Workforce Supplier | eWorkforce
+L2,workforce,L2-WF7,explicit-restriction,24,Workforce Supplier,7665,0.7632,1.0,0.0,5 6 23 26,Subcontractor | Workforce Supplier | eWorkforce
+L2,workforce,L2-WF18a,explicit-restriction,18,TelCo,30,0.0,0.0,0.0,17,TelCo
+L2,workforce,L2-WF18b,explicit-restriction,18,TelCo,20,0.0,0.0,0.0,17,TelCo
+L2,workforce,L2-WF23b,explicit-restriction,23,Workforce Supplier,44,0.0,1.0,0.0,24 25,Workforce Supplier
+L2,workforce,L2-WF26b,explicit-restriction,23,Workforce Supplier,52,1.0,1.0,0.0,27 28,Subcontractor
+L2,workforce,L2-WF24,explicit-restriction,24,Workforce Supplier,1815,0.0,1.0,0.0,23,Workforce Supplier
+L2,workforce,L2-WF27,explicit-restriction,24,Workforce Supplier,1558,1.0,1.0,0.0,26,Subcontractor
+L3,edocument,L3-ED1,explicit-restriction,1,eDocs,4905,0.1686,0.9523,0.0477,1 3 4 6 7 9 12 13 16 17 18 22 23 25,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | London Office | NewsAgency | Registered Private Receivers | Reseller | eDocs
+L3,edocument,L3-ED3,explicit-restriction,7,Large Bank,9584,0.8502,1.0,0.0,1 2 3 4 5 6 11 12 14 15 16 17 18 21 22 23 24 25,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | Local Bank Offices | London Office | NewsAgency | Registered Private Receivers | Reseller | eDocs
+L3,edocument,L3-ED4,explicit-restriction,8,Large Bank,895,0.0168,1.0,0.0,2 11,Large Bank | eDocs
+L3,edocument,L3-ED5,explicit-restriction,9,Large Bank,1774,0.7649,1.0,0.0,1 3 4 5 6 11 15 18 23 25,Large Bank | Local Bank Offices | NewsAgency | Registered Private Receivers | Reseller | eDocs
+L3,edocument,L3-ED6,explicit-restriction,10,Large Bank,782,0.0,1.0,0.0,11,Large Bank
+L3,edocument,L3-ED7,explicit-restriction,11,Large Bank,10900,0.5017,0.7248,0.2752,7 8 9 10 11 14 19 20 21 24,Europe Region | Large Bank | Large Bank Leasing | London Office | Reseller
+L3,edocument,L3-ED8,explicit-restriction,12,Large Bank,30,0.0,1.0,0.0,9,Large Bank
+L3,edocument,L3-ED9,explicit-restriction,15,Local Bank Offices,1848,1.0,1.0,0.0,3 4 5 6 7 9 12 13 16 17 18,Car Leaser | ICT Provider | Large Bank | Large Bank Leasing | NewsAgency | eDocs
+L3,edocument,L3-ED10,explicit-restriction,17,ICT Provider,3465,0.955,0.955,0.045,1 3 4 5 6 7 12 15 16 17 18 22 23 25,Car Leaser | ICT Provider | Large Bank | Local Bank Offices | London Office | NewsAgency | Registered Private Receivers | Reseller | eDocs
+L3,edocument,L3-ED11,explicit-restriction,19,Europe Region,1710,1.0,1.0,0.0,11 20,Large Bank | London Office
+L3,project-management,L3-PM1,explicit-restriction,,,4,,,,3,
+L3,workforce,L3-WF2,explicit-restriction,2,eWorkforce,420,1.0,1.0,0.0,21,Helpdesk Supplier
+L3,workforce,L3-WF5,explicit-restriction,6,eWorkforce,2613,0.0367,0.0367,0.0,5 7 8 24 25 27 28,Subcontractor | Workforce Supplier | eWorkforce
+L3,workforce,L3-WF6,explicit-restriction,24,Workforce Supplier,7665,0.7632,1.0,0.0,5 6 23 26,Subcontractor | Workforce Supplier | eWorkforce
+L3,workforce,L3-WF7,other,8,eWorkforce,3762,0.4264,0.4264,0.0308,5 6 8 23 25 26 28,Subcontractor | Workforce Supplier | eWorkforce
+L3,workforce,L3-WF9,explicit-restriction,12,PowerProtection,20,1.0,1.0,0.0,17,TelCo
+L3,workforce,L3-WF11,explicit-restriction,17,TelCo,156,0.8077,0.8077,0.1923,1 14 17 20,Helpdesk Supplier | PowerProtection | TelCo | eWorkforce
+L3,workforce,L3-WF12,explicit-restriction,18,TelCo,364,0.9451,0.9451,0.0,1 17 20,Helpdesk Supplier | TelCo | eWorkforce
+L3,workforce,L3-WF13,explicit-restriction,18,TelCo,364,0.9451,0.9451,0.0,1 17 20,Helpdesk Supplier | TelCo | eWorkforce
+L3,workforce,L3-WF16,explicit-restriction,22,Helpdesk Supplier,17,0.0,0.0,1.0,22,Helpdesk Supplier
+L3,workforce,L3-WF19,explicit-restriction,23,Workforce Supplier,44,0.0,1.0,0.0,24 25,Workforce Supplier
+L3,workforce,L3-WF20,explicit-restriction,24,Workforce Supplier,7665,0.7632,1.0,0.0,5 6 23 26,Subcontractor | Workforce Supplier | eWorkforce
+L3,workforce,L3-WF21,other,25,Workforce Supplier,3762,0.7597,0.9702,0.0298,5 6 8 23 25 26 28,Subcontractor | Workforce Supplier | eWorkforce
+L3,workforce,L3-WF24,explicit-restriction,23,Workforce Supplier,44,0.0,1.0,0.0,24 25,Workforce Supplier
+L3,workforce,L3-WF25,explicit-restriction,24,Workforce Supplier,7665,0.7632,1.0,0.0,5 6 23 26,Subcontractor | Workforce Supplier | eWorkforce
+L3,workforce,L3-WF26,other,28,Subcontractor,3762,0.8139,0.9809,0.0191,5 6 8 23 25 26 28,Subcontractor | Workforce Supplier | eWorkforce

@@ -1,0 +1,96 @@
+elicitor,policy,cid,stratum,source_section,coverage,counterexamples,scoped_repair,repair_coverage,retained
+R1,healthcare,HC1,inferred-exclusivity,Rules for health records,68,9,,0,0.0
+R1,healthcare,HC2,inferred-necessity,Rules for health records,68,9,,0,0.0
+R1,healthcare,HC3,inferred-necessity,Rules for health records,80,4,,0,0.0
+R1,healthcare,HC4,inferred-exclusivity,Rules for health record items,240,6,,0,0.0
+R1,healthcare,HC5,inferred-necessity,Rules for health record items,236,8,,0,0.0
+R1,healthcare,HC6,silence,Rules for health record items,48,4,,0,0.0
+R1,healthcare,HC7,inferred-necessity,Rules for health records,75,8,,0,0.0
+R1,university,UN1,inferred-exclusivity,Rules for rosters,240,4,,0,0.0
+R1,university,UN2,inferred-exclusivity,Rules for transcripts,200,20,,0,0.0
+R1,university,UN7,inferred-exclusivity,Rules for transcripts,200,30,,0,0.0
+R1,project-management,PM4,inferred-necessity,,608,16,,0,0.0
+R1,project-management,PM6,inferred-exclusivity,,480,8,,0,0.0
+R1,edocument,ED1,explicit-restriction,Large Bank,61932,6489,,0,0.0
+R1,edocument,ED2,explicit-restriction,Large Bank,53350,1706,,0,0.0
+R1,edocument,ED3,explicit-restriction,Large Bank,27416,1774,,0,0.0
+R1,edocument,ED4,explicit-restriction,Large Bank,18262,782,,0,0.0
+R1,edocument,ED5,explicit-restriction,Large Bank Leasing,26488,835,,0,0.0
+R1,edocument,ED6,explicit-restriction,Europe Region,18945,495,user.tenant = europeRegion,2295,0.1211
+R1,edocument,ED7,explicit-restriction,ICT Provider,25532,3681,,0,0.0
+R1,edocument,ED8,explicit-restriction,eDocs,35100,543,,0,0.0
+R1,edocument,ED11,explicit-restriction,Large Bank,3672,942,,0,0.0
+R1,edocument,ED14,explicit-restriction,Large Bank,16500,2432,,0,0.0
+R1,edocument,ED15,explicit-restriction,Local Bank Offices,22200,559,,0,0.0
+R1,edocument,ED16,explicit-restriction,Reseller,18900,837,,0,0.0
+R1,edocument,ED17,inferred-exclusivity,eDocs,141000,605,,0,0.0
+R1,workforce,WF1,explicit-restriction,PowerProtection,6400,20,resource.tenant = powerProtection,3200,0.5
+R1,workforce,WF4,explicit-restriction,eWorkforce,19500,7665,,0,0.0
+R1,workforce,WF6,explicit-restriction,eWorkforce,40242,2613,,0,0.0
+R1,workforce,WF10,explicit-restriction,PowerProtection,7500,20,user.assignedTenant = powerProtection,3750,0.5
+L1,edocument,L1-ED1,explicit-restriction,eDocs,47064,352,,0,0.0
+L1,edocument,L1-ED3,explicit-restriction,Large Bank,10248,1314,,0,0.0
+L1,edocument,L1-ED4,explicit-restriction,Large Bank,8802,397,,0,0.0
+L1,edocument,L1-ED5,explicit-restriction,Large Bank,1788,182,,0,0.0
+L1,edocument,L1-ED6,explicit-restriction,Large Bank,3904,136,,0,0.0
+L1,edocument,L1-ED7,explicit-restriction,Large Bank,15240,1350,,0,0.0
+L1,edocument,L1-ED8,explicit-restriction,Large Bank Leasing,3311,231,,0,0.0
+L1,edocument,L1-ED9,explicit-restriction,Large Bank Leasing,2779,448,,0,0.0
+L1,edocument,L1-ED10,explicit-restriction,Local Bank Offices,17760,1848,,0,0.0
+L1,edocument,L1-ED11,explicit-restriction,ICT Provider,994,156,,0,0.0
+L1,edocument,L1-ED12,explicit-restriction,Europe Region,5532,456,user.tenant = europeRegion,612,0.1106
+L1,project-management,L1-PM1,explicit-restriction,,960,4,,0,0.0
+L1,workforce,L1-WF5,explicit-restriction,eWorkforce,75924,2517,,0,0.0
+L1,workforce,L1-WF6,explicit-restriction,Workforce Supplier,38628,4292,,0,0.0
+L1,workforce,L1-WF17,explicit-restriction,Workforce Supplier,14877,44,,0,0.0
+L1,workforce,L1-WF18,explicit-restriction,Workforce Supplier,26496,1815,,0,0.0
+L1,workforce,L1-WF21,explicit-restriction,Workforce Supplier,44631,96,,0,0.0
+L1,workforce,L1-WF22,explicit-restriction,Workforce Supplier,22626,1558,,0,0.0
+L2,edocument,L2-ED1a,explicit-restriction,eDocs,34532,4587,,0,0.0
+L2,edocument,L2-ED1b,explicit-restriction,eDocs,105300,830,,0,0.0
+L2,edocument,L2-ED7,explicit-restriction,Large Bank,8337,908,,0,0.0
+L2,edocument,L2-ED8,explicit-restriction,Large Bank,8730,397,,0,0.0
+L2,edocument,L2-ED9,explicit-restriction,Large Bank,1788,182,,0,0.0
+L2,edocument,L2-ED10,explicit-restriction,Large Bank,3176,136,,0,0.0
+L2,edocument,L2-ED11,explicit-restriction,Large Bank,15240,1350,,0,0.0
+L2,edocument,L2-ED13,explicit-restriction,Large Bank Leasing,3311,231,,0,0.0
+L2,edocument,L2-ED14,explicit-restriction,Large Bank Leasing,2779,448,,0,0.0
+L2,edocument,L2-ED15,explicit-restriction,Local Bank Offices,17760,1848,,0,0.0
+L2,edocument,L2-ED17,explicit-restriction,ICT Provider,942,148,,0,0.0
+L2,edocument,L2-ED19,explicit-restriction,Europe Region,5052,132,user.tenant = europeRegion,612,0.1211
+L2,workforce,L2-WF2a,explicit-restriction,eWorkforce,3250,525,user.provider = eWorkforce,2200,0.6769
+L2,workforce,L2-WF2b,explicit-restriction,eWorkforce,2600,420,user.provider = eWorkforce,1760,0.6769
+L2,workforce,L2-WF6b,explicit-restriction,eWorkforce,40242,2613,,0,0.0
+L2,workforce,L2-WF7,explicit-restriction,Workforce Supplier,19500,7665,,0,0.0
+L2,workforce,L2-WF18a,explicit-restriction,TelCo,5500,30,,0,0.0
+L2,workforce,L2-WF18b,explicit-restriction,TelCo,3750,20,,0,0.0
+L2,workforce,L2-WF23b,explicit-restriction,Workforce Supplier,3306,44,,0,0.0
+L2,workforce,L2-WF26b,explicit-restriction,Workforce Supplier,6612,52,,0,0.0
+L2,workforce,L2-WF24,explicit-restriction,Workforce Supplier,5888,1815,,0,0.0
+L2,workforce,L2-WF27,explicit-restriction,Workforce Supplier,5028,1558,,0,0.0
+L3,edocument,L3-ED1,explicit-restriction,eDocs,35100,4905,,0,0.0
+L3,edocument,L3-ED3,explicit-restriction,Large Bank,76128,9584,,0,0.0
+L3,edocument,L3-ED4,explicit-restriction,Large Bank,53790,895,,0,0.0
+L3,edocument,L3-ED5,explicit-restriction,Large Bank,27416,1774,,0,0.0
+L3,edocument,L3-ED6,explicit-restriction,Large Bank,22448,782,,0,0.0
+L3,edocument,L3-ED7,explicit-restriction,Large Bank,114300,10900,,0,0.0
+L3,edocument,L3-ED8,explicit-restriction,Large Bank,663,30,resource.tenant = largeBank,26,0.0392
+L3,edocument,L3-ED9,explicit-restriction,Local Bank Offices,17760,1848,,0,0.0
+L3,edocument,L3-ED10,explicit-restriction,ICT Provider,24492,3465,,0,0.0
+L3,edocument,L3-ED11,explicit-restriction,Europe Region,20745,1710,user.tenant = europeRegion,2295,0.1106
+L3,project-management,L3-PM1,explicit-restriction,,960,4,,0,0.0
+L3,workforce,L3-WF2,explicit-restriction,eWorkforce,2600,420,user.provider = eWorkforce,1760,0.6769
+L3,workforce,L3-WF5,explicit-restriction,eWorkforce,181089,2613,,0,0.0
+L3,workforce,L3-WF6,explicit-restriction,Workforce Supplier,19500,7665,,0,0.0
+L3,workforce,L3-WF7,other,eWorkforce,9000,3762,,0,0.0
+L3,workforce,L3-WF9,explicit-restriction,PowerProtection,7500,20,user.assignedTenant = powerProtection,3750,0.5
+L3,workforce,L3-WF11,explicit-restriction,TelCo,20250,156,,0,0.0
+L3,workforce,L3-WF12,explicit-restriction,TelCo,80750,364,,0,0.0
+L3,workforce,L3-WF13,explicit-restriction,TelCo,80750,364,,0,0.0
+L3,workforce,L3-WF16,explicit-restriction,Helpdesk Supplier,1500,17,,0,0.0
+L3,workforce,L3-WF19,explicit-restriction,Workforce Supplier,14877,44,,0,0.0
+L3,workforce,L3-WF20,explicit-restriction,Workforce Supplier,19500,7665,,0,0.0
+L3,workforce,L3-WF21,other,Workforce Supplier,9000,3762,,0,0.0
+L3,workforce,L3-WF24,explicit-restriction,Workforce Supplier,14877,44,,0,0.0
+L3,workforce,L3-WF25,explicit-restriction,Workforce Supplier,19500,7665,,0,0.0
+L3,workforce,L3-WF26,other,Subcontractor,9000,3762,,0,0.0

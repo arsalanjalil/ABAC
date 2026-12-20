@@ -1,0 +1,42 @@
+{
+  "frozen_utc": "2026-10-22T13:58:25.876380+00:00",
+  "meta": {
+    "elicitor": "L3",
+    "provider": "isolated agent (Claude Code subagent)",
+    "model": "Claude Haiku 5.5",
+    "policy": "project-management",
+    "packet_sha256": "b7b0b7c5222e3f0e536c831cf308c462c51ec34b6678e226e1d2b4113a47000f",
+    "prompt_sha256": "3c20aa2de13e1e7fccd187292360f325fcce7c303f6b329b7b2723db4fcf3e5f",
+    "raw_sha256": "3221ff199ab7ec5ed6e31ebd2f71871beb4131d4b3586892e775a4b2f3e48f8c",
+    "n_items_returned": 1,
+    "n_clauses_parsed": 1
+  },
+  "clauses": [
+    {
+      "cid": "L3-PM1",
+      "policy": "project-management",
+      "prose": "Specifiying if the task involves proprietary information, which is accessible only to employees (not contractors).",
+      "elicitor": "L3",
+      "note": "Attribute-description sentence; proprietary resources denied to non-employees (isEmployee False), all actions.",
+      "guards": [
+        {
+          "kind": "resource",
+          "attr": "proprietary",
+          "op": "eq",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "isEmployee",
+          "op": "eq",
+          "value": "True",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "47ddc3ba7fb2159f"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+elicitor,policy,provenance,base_cid,variant,dropped,verdict,coverage,counterexamples,witness
+R1,healthcare,silence,HC8,HC8~drop0,dropped: action in ['read'],unsound,252,25,oncNurse1|oncPat1HR|addItem
+R1,healthcare,silence,HC8,HC8~drop1,dropped: resource.type in HR,unsound,336,18,oncNurse1|oncPat2nursingItem|read
+R1,university,inferred-exclusivity,UN3,UN3~drop0,"dropped: action in ['read', 'setStatus']",unsound,2160,12,applicant1|application1|checkStatus
+R1,university,inferred-exclusivity,UN3,UN3~drop1,dropped: resource.type in application,unsound,1360,56,csStu1|csStu1trans|read
+R1,university,inferred-exclusivity,UN3,UN3~drop2,dropped: NOT user.department in admissions,unsound,528,48,admissions1|application1|read
+R1,university,inferred-exclusivity,UN4,UN4~drop0,dropped: action in ['assignGrade'],unsound,972,24,csStu1|cs101gradebook|readMyScores
+R1,university,inferred-exclusivity,UN4,UN4~drop1,dropped: resource.type in gradebook,sound,612,0,
+R1,university,inferred-exclusivity,UN4,UN4~drop2,dropped: NOT user.position in faculty,unsound,132,4,csFac1|cs101gradebook|assignGrade
+R1,university,inferred-necessity,UN5,UN5~drop0,"dropped: action in ['assignGrade', 'changeScore']",unsound,1098,12,csStu1|cs101gradebook|readMyScores
+R1,university,inferred-necessity,UN5,UN5~drop1,dropped: resource.type in gradebook,sound,1456,0,
+R1,university,inferred-necessity,UN5,UN5~drop2,dropped: NOT user.crsTaught ] resource.crs,unsound,264,8,csFac1|cs101gradebook|assignGrade
+R1,university,inferred-necessity,UN6,UN6~drop0,dropped: action in ['checkStatus'],unsound,2268,48,admissions1|application1|read
+R1,university,inferred-necessity,UN6,UN6~drop1,dropped: resource.type in application,sound,726,0,
+R1,university,inferred-necessity,UN6,UN6~drop2,dropped: NOT user.uid = resource.student,unsound,264,12,applicant1|application1|checkStatus
+R1,university,inferred-necessity,UN8,UN8~drop0,dropped: action in ['readMyScores'],unsound,1080,28,csStu2|cs101gradebook|addScore
+R1,university,inferred-necessity,UN8,UN8~drop1,dropped: resource.type in gradebook,sound,724,0,
+R1,university,inferred-necessity,UN8,UN8~drop2,dropped: NOT user.crsTaken ] resource.crs,unsound,132,12,csStu1|cs101gradebook|readMyScores
+R1,project-management,inferred-exclusivity,PM1,PM1~drop0,dropped: action in ['write'],unsound,576,21,acc1|proj11sched|read
+R1,project-management,inferred-exclusivity,PM1,PM1~drop1,dropped: resource.type in {budget schedule},sound,720,0,
+R1,project-management,inferred-exclusivity,PM1,PM1~drop2,dropped: NOT user.projectsLed ] resource.project,unsound,152,8,ldr11|proj11budget|write
+R1,project-management,inferred-exclusivity,PM2,PM2~drop0,"dropped: action in ['read', 'write']",sound,288,0,
+R1,project-management,inferred-exclusivity,PM2,PM2~drop1,dropped: resource.type in budget,unsound,1440,45,acc1|proj11sched|read
+R1,project-management,inferred-exclusivity,PM2,PM2~drop2,dropped: NOT user.projectsLed ] resource.project,unsound,152,8,ldr11|proj11budget|read
+R1,project-management,inferred-necessity,PM3,PM3~drop0,dropped: action in ['setStatus'],unsound,2368,24,des11|proj11task1|read
+R1,project-management,inferred-necessity,PM3,PM3~drop1,dropped: resource.type in task,sound,744,0,
+R1,project-management,inferred-necessity,PM3,PM3~drop2,dropped: NOT user.tasks ] resource.rid,unsound,608,16,des11|proj11task1a|setStatus
+R1,project-management,inferred-necessity,PM5,PM5~drop0,dropped: action in ['request'],sound,1920,0,
+R1,project-management,inferred-necessity,PM5,PM5~drop1,dropped: resource.type in task,sound,632,0,
+R1,project-management,inferred-necessity,PM5,PM5~drop2,dropped: NOT user.expertise > resource.expertise,unsound,608,24,des11|proj11task1a|request
+R1,edocument,repair,ED9,ED9~drop0,dropped: action in ['send'],unsound,48000,586,cstmr0|doc11|view
+R1,edocument,repair,ED9,ED9~drop1,dropped: user.registered in False,sound,12000,0,
+R1,edocument,repair,ED9,ED9~drop2,dropped: user.role in customer,unsound,35100,543,user215|doc0|send
+R1,edocument,inferred-necessity,ED10,ED10~drop0,dropped: action in ['view'],sound,22320,0,
+R1,edocument,inferred-necessity,ED10,ED10~drop1,dropped: user.role in admin,unsound,93000,6962,user1|doc11|view
+R1,edocument,inferred-necessity,ED10,ED10~drop2,dropped: resource.isConfidential in True,unsound,9000,3420,admin0|doc0|view
+R1,edocument,explicit-restriction,ED12,ED12~drop0,dropped: action in ['send'],unsound,19200,101,cstmr4|doc15|view
+R1,edocument,explicit-restriction,ED12,ED12~drop1,dropped: user.tenant in privateReceiver,unsound,150000,16202,user1|doc5|send
+R1,edocument,explicit-restriction,ED13,ED13~drop0,dropped: action in ['view'],sound,31076,0,
+R1,edocument,explicit-restriction,ED13,ED13~drop1,dropped: user.role in helpdesk,unsound,128776,12142,user1|doc11|view
+R1,edocument,explicit-restriction,ED13,ED13~drop2,dropped: NOT user.tenant = resource.tenant,unsound,9000,424,hdop0|doc4|view
+R1,workforce,explicit-restriction,WF2,WF2~drop0,dropped: action in ['receive'],unsound,61560,240,whmgr002|stockrefill001|markComplete
+R1,workforce,explicit-restriction,WF2,WF2~drop1,dropped: resource.type in stockRefillRequest,sound,85500,0,
+R1,workforce,explicit-restriction,WF2,WF2~drop2,dropped: NOT user.group in techSupport,unsound,7060,20,slmgr001|stockrefill001|receive
+R1,workforce,explicit-restriction,WF3,WF3~drop0,"dropped: action in ['complete', 'view']",sound,346950,0,
+R1,workforce,explicit-restriction,WF3,WF3~drop1,dropped: resource.type in task,unsound,128500,424,hdmgr001|workorder002|view
+R1,workforce,explicit-restriction,WF3,WF3~drop2,dropped: NOT user.department in workforce,unsound,105900,11727,wfmgr001|task001|view
+R1,workforce,explicit-restriction,WF5,WF5~drop0,"dropped: action in ['createOneTimeWorkOrder', 'createRecurrentWorkOrder']",unsound,129600,396,appadmin001|workorder006|delete
+R1,workforce,explicit-restriction,WF5,WF5~drop1,dropped: resource.type in workOrder,unsound,144000,355,slmgr002|contract006|createOneTimeWorkOrder
+R1,workforce,explicit-restriction,WF5,WF5~drop2,dropped: NOT user.position in helpdeskOperator,sound,35300,0,
+R1,workforce,explicit-restriction,WF7,WF7~drop0,"dropped: action in ['complete', 'view']",sound,12600,0,
+R1,workforce,explicit-restriction,WF7,WF7~drop1,dropped: resource.type in resourceRequest,sound,35420,0,
+R1,workforce,explicit-restriction,WF7,WF7~drop2,dropped: user.position in warehouseOperator,unsound,14080,16,whmgr005|resourcereq008|complete
+R1,workforce,explicit-restriction,WF7,WF7~drop3,dropped: NOT user.uid = resource.assignedEmployee,unsound,2840,16,whop010|resourcereq008|complete
+R1,workforce,inferred-exclusivity,WF8,WF8~drop0,dropped: action in ['markComplete'],unsound,58140,20,slmgr001|stockrefill001|receive
+R1,workforce,inferred-exclusivity,WF8,WF8~drop1,dropped: resource.type in stockRefillRequest,sound,80750,0,
+R1,workforce,inferred-exclusivity,WF8,WF8~drop2,dropped: NOT user.position in warehouseManager,unsound,7060,240,whmgr002|stockrefill001|markComplete
+R1,workforce,explicit-restriction,WF9,WF9~drop0,"dropped: action in ['delete', 'modify']",unsound,13500,17,hdmgr001|workorder002|view
+R1,workforce,explicit-restriction,WF9,WF9~drop1,dropped: resource.type in workOrder,sound,15000,0,
+R1,workforce,explicit-restriction,WF9,WF9~drop2,dropped: user.position in helpdeskManager,unsound,35300,2394,appadmin001|workorder006|delete

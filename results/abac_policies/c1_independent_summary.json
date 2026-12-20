@@ -1,0 +1,32 @@
+{
+  "elicitors": [
+    "R1",
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "models": {
+    "L1": "Claude Opus 5.5",
+    "L2": "Claude Sonnet 5.5",
+    "L3": "Claude Haiku 5.5"
+  },
+  "explicit_rule_universe": 31,
+  "fleiss_kappa_identification": 0.416,
+  "rules_formalised_by_2plus": 27,
+  "rules_all_agree_verdict": 20,
+  "rules_unsound_for_every_elicitor": 15,
+  "independent_pooled_mechanism": {
+    "n": 109,
+    "unsound": 63,
+    "rate": 0.578,
+    "ci": [
+      0.4796,
+      0.672
+    ]
+  },
+  "unverified_quotes": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  }
+}

@@ -1,0 +1,3 @@
+elicitor,policy,candidates,sound,unsound,vacuous,rejection_rate,ci95_lo,ci95_hi
+R0,ALL,6,0,0,6,0.0,0.0,0.4593
+R1,ALL,49,20,29,0,0.5918,0.4421,0.73

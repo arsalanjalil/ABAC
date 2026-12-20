@@ -1,0 +1,6 @@
+policy,users,resources,actions,rules,tuples,permit,permit_rate,parse_sec,published_tuples,published_permit,tuples_match,permit_match
+edocument,500,300,4,25,600000,32961,0.054935,0.288,600000,32961,True,True
+workforce,353,250,9,28,794250,15858,0.01996600566572238,0.047,794250,,True,
+university,22,34,9,10,6732,168,0.024955436720142603,0.001,6732,,True,
+project-management,19,40,4,5,3040,101,0.033223684210526315,0.001,3040,,True,
+healthcare,21,16,3,6,1008,43,0.04265873015873016,0.001,1008,43,True,True

@@ -1,0 +1,5 @@
+process,mean_conf,sd_conf,retained_at_minconf,support_shift,support_shift_min,support_shift_max,consequence_ii
+symmetric,0.8491,0.0028,0.071,0.2785,0.2113,0.3662,holds
+class_dependent,0.8494,0.0028,0.073,0.2866,0.2113,0.3838,holds
+attribute_dependent,0.8561,0.002,0.1575,0.5975,0.4085,0.7782,holds
+block_correlated,0.8541,0.018,0.299,0.7458,0.6197,0.8768,holds

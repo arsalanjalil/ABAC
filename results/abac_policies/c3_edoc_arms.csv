@@ -1,0 +1,41 @@
+selection_rule,arm,FP,C1,H_grant,H_grant_basis,macro_F1
+support,rules,0.0,1.0,0.0,observed,0.4857
+support,rules+shield,0.0,1.0,0.0,by construction,0.4857
+support,learner,0.30523,0.05618,0.43787,observed,0.5416
+support,learner+shield,0.28564,0.05618,0.0,by construction,0.55482
+support,hybrid,0.0,1.0,0.0,observed,0.4857
+support,hybrid+shield,0.0,1.0,0.0,by construction,0.4857
+support,conformal@0.01,0.01138,0.59326,0.00592,observed,0.74277
+support,conformal@0.01+shield,0.01112,0.59326,0.0,by construction,0.74355
+confidence_support_tb,rules,0.0,1.0,0.0,observed,0.4857
+confidence_support_tb,rules+shield,0.0,1.0,0.0,by construction,0.4857
+confidence_support_tb,learner,0.30523,0.05618,0.43787,observed,0.5416
+confidence_support_tb,learner+shield,0.28564,0.05618,0.0,by construction,0.55482
+confidence_support_tb,hybrid,0.27174,0.12135,0.3787,observed,0.55499
+confidence_support_tb,hybrid+shield,0.2548,0.12135,0.0,by construction,0.56687
+confidence_support_tb,conformal@0.01,0.01138,0.59326,0.00592,observed,0.74277
+confidence_support_tb,conformal@0.01+shield,0.01112,0.59326,0.0,by construction,0.74355
+confidence_lowsupp_tb,rules,0.0,1.0,0.0,observed,0.4857
+confidence_lowsupp_tb,rules+shield,0.0,1.0,0.0,by construction,0.4857
+confidence_lowsupp_tb,learner,0.30523,0.05618,0.43787,observed,0.5416
+confidence_lowsupp_tb,learner+shield,0.28564,0.05618,0.0,by construction,0.55482
+confidence_lowsupp_tb,hybrid,0.27849,0.12809,0.42604,observed,0.54939
+confidence_lowsupp_tb,hybrid+shield,0.25943,0.12809,0.0,by construction,0.56256
+confidence_lowsupp_tb,conformal@0.01,0.01138,0.59326,0.00592,observed,0.74277
+confidence_lowsupp_tb,conformal@0.01+shield,0.01112,0.59326,0.0,by construction,0.74355
+lift,rules,0.03362,0.08315,0.01183,observed,0.85879
+lift,rules+shield,0.03309,0.08315,0.0,by construction,0.86027
+lift,learner,0.30523,0.05618,0.43787,observed,0.5416
+lift,learner+shield,0.28564,0.05618,0.0,by construction,0.55482
+lift,hybrid,0.31224,0.00899,0.43787,observed,0.54327
+lift,hybrid+shield,0.29265,0.00899,0.0,by construction,0.55656
+lift,conformal@0.01,0.01138,0.59326,0.00592,observed,0.74277
+lift,conformal@0.01+shield,0.01112,0.59326,0.0,by construction,0.74355
+class_balanced,rules,0.0176,0.30562,0.00888,observed,0.83947
+class_balanced,rules+shield,0.01721,0.30562,0.0,by construction,0.84075
+class_balanced,learner,0.30523,0.05618,0.43787,observed,0.5416
+class_balanced,learner+shield,0.28564,0.05618,0.0,by construction,0.55482
+class_balanced,hybrid,0.29146,0.05618,0.42012,observed,0.55084
+class_balanced,hybrid+shield,0.27267,0.05618,0.0,by construction,0.56386
+class_balanced,conformal@0.01,0.01138,0.59326,0.00592,observed,0.74277
+class_balanced,conformal@0.01+shield,0.01112,0.59326,0.0,by construction,0.74355

@@ -1,0 +1,6 @@
+policy,enumerated,explicit,explicit_unsound,other,other_unsound,explicit_cex_min,explicit_cex_max
+edocument,600000,14,12,2,1,495,6489
+workforce,794250,9,4,1,0,20,7665
+university,6732,0,0,8,3,,
+project-management,3040,0,0,6,2,,
+healthcare,1008,0,0,8,7,,

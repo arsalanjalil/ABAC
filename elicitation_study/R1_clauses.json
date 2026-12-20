@@ -1,0 +1,1771 @@
+{
+  "elicitor": "R1",
+  "description": "author elicitor (reconstruction): prose packet + attribute schema",
+  "n_clauses": 49,
+  "clauses": [
+    {
+      "cid": "HC1",
+      "policy": "healthcare",
+      "prose": "Rule 1: A nurse can add an item in a HR for a patient in the ward in which he/she works.",
+      "elicitor": "R1",
+      "note": "read as: only nurses may add items to a health record",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "addItem"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "HR",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "nurse",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "0b9ed9cc03a2dca0"
+    },
+    {
+      "cid": "HC2",
+      "policy": "healthcare",
+      "prose": "Rule 1: ... for a patient in the ward in which he/she works.",
+      "elicitor": "R1",
+      "note": "deny cross-ward item addition",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "addItem"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "HR",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "ward",
+          "op": "=",
+          "value": null,
+          "rattr": "ward",
+          "negate": true
+        }
+      ],
+      "fingerprint": "8910da33c7736a8a"
+    },
+    {
+      "cid": "HC3",
+      "policy": "healthcare",
+      "prose": "Rule 3: A user can add an item with topic 'note' in his/her own HR.",
+      "elicitor": "R1",
+      "note": "read as: notes only on one's own record",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "addNote"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "HR",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "patient",
+          "negate": true
+        }
+      ],
+      "fingerprint": "f71b80f9a8c17178"
+    },
+    {
+      "cid": "HC4",
+      "policy": "healthcare",
+      "prose": "Rule 5: The author of an item can read it.",
+      "elicitor": "R1",
+      "note": "read as: only the author may read an item",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "HRitem",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "author",
+          "negate": true
+        }
+      ],
+      "fingerprint": "766dd6bd9e64046e"
+    },
+    {
+      "cid": "HC5",
+      "policy": "healthcare",
+      "prose": "Rule 6: A user can read an item ... if the topics of the item are among his/her specialties.",
+      "elicitor": "R1",
+      "note": "deny reads outside the reader's specialties",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "HRitem",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "specialties",
+          "op": ">",
+          "value": null,
+          "rattr": "topics",
+          "negate": true
+        }
+      ],
+      "fingerprint": "f947b5b2868dabd9"
+    },
+    {
+      "cid": "HC6",
+      "policy": "healthcare",
+      "prose": "Rule 6 is the only stated read path for clinicians; nurses are named only for adding items, never for reading them.",
+      "elicitor": "R1",
+      "note": "nurses have no stated read permission on HR items",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "HRitem",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "nurse",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "508f54fd8077475a"
+    },
+    {
+      "cid": "HC7",
+      "policy": "healthcare",
+      "prose": "Rule 2: A user can add an item ... for a patient treated by one of the teams of which he/she is a member.",
+      "elicitor": "R1",
+      "note": "deny item addition outside the treating team",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "addItem"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "HR",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "teams",
+          "op": "]",
+          "value": null,
+          "rattr": "treatingTeam",
+          "negate": true
+        }
+      ],
+      "fingerprint": "87cd2e2c0f498e49"
+    },
+    {
+      "cid": "HC8",
+      "policy": "healthcare",
+      "prose": "The rules for health records name only addItem and addNote; 'read' is specified only for HR items.",
+      "elicitor": "R1",
+      "note": "no stated read permission on a whole health record",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "HR",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "283fc4a8b7d70007"
+    },
+    {
+      "cid": "UN1",
+      "policy": "university",
+      "prose": "Rule 4: A user in registrar's office can read and modify all rosters.",
+      "elicitor": "R1",
+      "note": "read as: only the registrar may touch rosters",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read",
+            "write"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "roster",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "in",
+          "value": "registrar",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "f317916bcdd343ea"
+    },
+    {
+      "cid": "UN2",
+      "policy": "university",
+      "prose": "Rule 8: A user in the registrar's office can read every student's transcript.",
+      "elicitor": "R1",
+      "note": "read as: only the registrar may read transcripts",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "transcript",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "in",
+          "value": "registrar",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "b056e628c49ca75e"
+    },
+    {
+      "cid": "UN3",
+      "policy": "university",
+      "prose": "Rule 10: A user in the admissions office can read and update the status of every application.",
+      "elicitor": "R1",
+      "note": "read as: only admissions may handle applications",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read",
+            "setStatus"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "application",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "in",
+          "value": "admissions",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "832b1e5b194ea67c"
+    },
+    {
+      "cid": "UN4",
+      "policy": "university",
+      "prose": "Rule 3: The instructor for a course can change scores and assign final grades in the gradebook for that course.",
+      "elicitor": "R1",
+      "note": "only faculty may assign final grades",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "assignGrade"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "gradebook",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "faculty",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "7df39a1088a4585b"
+    },
+    {
+      "cid": "UN5",
+      "policy": "university",
+      "prose": "Rule 3: ... in the gradebook for that course.",
+      "elicitor": "R1",
+      "note": "deny grade changes outside a course one teaches",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "assignGrade",
+            "changeScore"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "gradebook",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "crsTaught",
+          "op": "]",
+          "value": null,
+          "rattr": "crs",
+          "negate": true
+        }
+      ],
+      "fingerprint": "29d0899d79105f96"
+    },
+    {
+      "cid": "UN6",
+      "policy": "university",
+      "prose": "Rule 9: A user can check the status of their own application.",
+      "elicitor": "R1",
+      "note": "read as: applicants may only check their own application",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "checkStatus"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "application",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "student",
+          "negate": true
+        }
+      ],
+      "fingerprint": "65e0145ed52441fa"
+    },
+    {
+      "cid": "UN7",
+      "policy": "university",
+      "prose": "Rule 7: The chair of a department can read the transcripts of all students in that department.",
+      "elicitor": "R1",
+      "note": "read as: only a chair may read transcripts departmentally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "transcript",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "isChair",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "8aa354b3dff2283c"
+    },
+    {
+      "cid": "UN8",
+      "policy": "university",
+      "prose": "Rule 1: A user can read his/her own scores in gradebooks for courses they have taken.",
+      "elicitor": "R1",
+      "note": "deny own-score reads for courses not taken",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "readMyScores"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "gradebook",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "crsTaken",
+          "op": "]",
+          "value": null,
+          "rattr": "crs",
+          "negate": true
+        }
+      ],
+      "fingerprint": "977b84b5a246ee49"
+    },
+    {
+      "cid": "PM1",
+      "policy": "project-management",
+      "prose": "Rule 1: A project leader can read and write the project schedule and budget.",
+      "elicitor": "R1",
+      "note": "read as: only the project leader may write schedule/budget",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "write"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": [
+            "budget",
+            "schedule"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "projectsLed",
+          "op": "]",
+          "value": null,
+          "rattr": "project",
+          "negate": true
+        }
+      ],
+      "fingerprint": "98630c383b8d8bea"
+    },
+    {
+      "cid": "PM2",
+      "policy": "project-management",
+      "prose": "Rule 1: A project leader can read and write the project schedule and budget.",
+      "elicitor": "R1",
+      "note": "budgets are named only for project leaders",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read",
+            "write"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "budget",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "projectsLed",
+          "op": "]",
+          "value": null,
+          "rattr": "project",
+          "negate": true
+        }
+      ],
+      "fingerprint": "b8a515c2c5d50cf3"
+    },
+    {
+      "cid": "PM3",
+      "policy": "project-management",
+      "prose": "Rule 3: A user can update the status of tasks assigned to him/her.",
+      "elicitor": "R1",
+      "note": "deny status updates on unassigned tasks",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "setStatus"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "tasks",
+          "op": "]",
+          "value": null,
+          "rattr": "rid",
+          "negate": true
+        }
+      ],
+      "fingerprint": "b915d0855bb75bcd"
+    },
+    {
+      "cid": "PM4",
+      "policy": "project-management",
+      "prose": "Rule 4: A user working on a project can read and request to work on a non-proprietary task ...",
+      "elicitor": "R1",
+      "note": "read as: proprietary tasks are never readable/requestable",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read",
+            "request"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "proprietary",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "4eb9bbf9c8741abe"
+    },
+    {
+      "cid": "PM5",
+      "policy": "project-management",
+      "prose": "Rule 4/5: ... whose required areas of expertise are among his/her areas of expertise.",
+      "elicitor": "R1",
+      "note": "deny task requests outside one's expertise",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "request"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "expertise",
+          "op": ">",
+          "value": null,
+          "rattr": "expertise",
+          "negate": true
+        }
+      ],
+      "fingerprint": "10171696d9347c45"
+    },
+    {
+      "cid": "PM6",
+      "policy": "project-management",
+      "prose": "Rule 5: An employee working on a project can read and request to work on any task ...",
+      "elicitor": "R1",
+      "note": "read as: only employees may request tasks",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "request"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "isEmployee",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "443bf085f628f83a"
+    },
+    {
+      "cid": "ED1",
+      "policy": "edocument",
+      "prose": "Rule 7: Only members of the sales department can send, view, or search invoices.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "search",
+            "send",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "invoice",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "endswith",
+          "value": "Sales",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "59c7ef276d58e0a1"
+    },
+    {
+      "cid": "ED2",
+      "policy": "edocument",
+      "prose": "Rule 8: Only members of the ICT department can send banking notes and view their status.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "bankingNote",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "endswith",
+          "value": "ICT",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "73b5bb3727ab32d4"
+    },
+    {
+      "cid": "ED3",
+      "policy": "edocument",
+      "prose": "Rule 9: Only employees responsible for payrolling can send and view paychecks.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "paycheck",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "payrollingPermissions",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "dee68d1c1b3756a0"
+    },
+    {
+      "cid": "ED4",
+      "policy": "edocument",
+      "prose": "Rule 10: Only sales department members can send sales offers.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "salesOffer",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "endswith",
+          "value": "Sales",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "6519cb43c78de5d7"
+    },
+    {
+      "cid": "ED5",
+      "policy": "edocument",
+      "prose": "Rule 13: Only members of Customer Care can view traffic fines.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "trafficFine",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "endswith",
+          "value": "CustomerCare",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "a1469697cccb8a32"
+    },
+    {
+      "cid": "ED6",
+      "policy": "edocument",
+      "prose": "Rule 19: Only members of the HR department can send contracts.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "contract",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "endswith",
+          "value": "HR",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "6a75c5ef77e5ef57"
+    },
+    {
+      "cid": "ED7",
+      "policy": "edocument",
+      "prose": "Rule 17: Only secretary members can read invoices.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "invoice",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "endswith",
+          "value": "Secretary",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "40a58a340a2fd95d"
+    },
+    {
+      "cid": "ED8",
+      "policy": "edocument",
+      "prose": "Rule 1: An Unregistered Receiver can only view documents sent to them.",
+      "elicitor": "R1",
+      "note": "naive reading: unregistered users never send",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "registered",
+          "op": "in",
+          "value": "False",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "156455485a2d9528"
+    },
+    {
+      "cid": "ED9",
+      "policy": "edocument",
+      "prose": "Rule 1: An Unregistered Receiver can only view documents sent to them.",
+      "elicitor": "R1",
+      "note": "scoped repair of ED8: restricted to the documented subject (customers)",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "registered",
+          "op": "in",
+          "value": "False",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "role",
+          "op": "in",
+          "value": "customer",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "0f66604813cca300"
+    },
+    {
+      "cid": "ED10",
+      "policy": "edocument",
+      "prose": "Rule 4: Application admins can view documents that are not confidential.",
+      "elicitor": "R1",
+      "note": "admins never view confidential documents",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "role",
+          "op": "in",
+          "value": "admin",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "isConfidential",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "f0520b0de7981e03"
+    },
+    {
+      "cid": "ED11",
+      "policy": "edocument",
+      "prose": "Rule 12: Audit department members can read all invoices, offers, and documents except those containing personal information.",
+      "elicitor": "R1",
+      "note": "audit never reads personal-information documents",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "endswith",
+          "value": "Audit",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "containsPersonalInfo",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "fb9e95730042e4c1"
+    },
+    {
+      "cid": "ED12",
+      "policy": "edocument",
+      "prose": "Rule 25: Registered Private Receivers can only read documents they received.",
+      "elicitor": "R1",
+      "note": "private receivers never send",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "tenant",
+          "op": "in",
+          "value": "privateReceiver",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "2429f93903cb5f45"
+    },
+    {
+      "cid": "ED13",
+      "policy": "edocument",
+      "prose": "Rule 3: Helpdesk members can only read the content of documents belonging to tenants they are assigned responsible for.",
+      "elicitor": "R1",
+      "note": "helpdesk confined to assigned tenant",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "role",
+          "op": "in",
+          "value": "helpdesk",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "tenant",
+          "op": "=",
+          "value": null,
+          "rattr": "tenant",
+          "negate": true
+        }
+      ],
+      "fingerprint": "4e89674a31831dc6"
+    },
+    {
+      "cid": "ED14",
+      "policy": "edocument",
+      "prose": "Rule 11: Only the bank office manager can send documents.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read within the tenant",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "tenant",
+          "op": "in",
+          "value": "largeBank",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": [
+            "officeManager",
+            "seniorOfficeManager"
+          ],
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "9c886fcf7091c035"
+    },
+    {
+      "cid": "ED15",
+      "policy": "edocument",
+      "prose": "Rule 15: Only the secretary and office director can read documents sent to the bank office.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read within the tenant",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "tenant",
+          "op": "in",
+          "value": "londonOffice",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": [
+            "director",
+            "secretary"
+          ],
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "b62ffa10a028a385"
+    },
+    {
+      "cid": "ED16",
+      "policy": "edocument",
+      "prose": "Rule 23: Only assigned Customer department members can read a subtenant's documents.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read within the tenant",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "tenant",
+          "op": "in",
+          "value": "reseller",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "endswith",
+          "value": "Customer",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "7ad772ed532d4e11"
+    },
+    {
+      "cid": "ED17",
+      "policy": "edocument",
+      "prose": "Rule 2: Helpdesk members can search and view meta-information of documents.",
+      "elicitor": "R1",
+      "note": "read as: only helpdesk may read meta-information",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "readMetaInfo"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "role",
+          "op": "in",
+          "value": "helpdesk",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "dc8d25fcd7048f15"
+    },
+    {
+      "cid": "WF1",
+      "policy": "workforce",
+      "prose": "Rule 15: Only members of the Provisioning group can receive stock refill notifications.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally (PowerProtection subsection)",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "receive"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "stockRefillRequest",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "group",
+          "op": "in",
+          "value": "provisioning",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "201379cd4e673bf8"
+    },
+    {
+      "cid": "WF2",
+      "policy": "workforce",
+      "prose": "Rule 19: Only members of Technician Support can receive stock refill notifications.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally (TelCo subsection)",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "receive"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "stockRefillRequest",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "group",
+          "op": "in",
+          "value": "techSupport",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "9c7297f8a003acda"
+    },
+    {
+      "cid": "WF3",
+      "policy": "workforce",
+      "prose": "Rule 5: Only employees of the workforce team can access tasks.",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "in",
+          "value": "workforce",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "00658d4d0ae5f9d1"
+    },
+    {
+      "cid": "WF4",
+      "policy": "workforce",
+      "prose": "Rule 7: Technicians can only view and complete tasks that are assigned to them.",
+      "elicitor": "R1",
+      "note": "technicians confined to their own tasks",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "technician",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "assignedTechnician",
+          "negate": true
+        }
+      ],
+      "fingerprint": "c10e200aa4c547f6"
+    },
+    {
+      "cid": "WF5",
+      "policy": "workforce",
+      "prose": "Rule 1: Only helpdesk operators can create work orders that apply to active contracts of a Primary Tenant ...",
+      "elicitor": "R1",
+      "note": "cross-sectional 'only' read globally",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "createOneTimeWorkOrder",
+            "createRecurrentWorkOrder"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "workOrder",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "helpdeskOperator",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "b75866ce5c0623e8"
+    },
+    {
+      "cid": "WF6",
+      "policy": "workforce",
+      "prose": "Rule 6: Employees can only access tasks of active projects/contracts.",
+      "elicitor": "R1",
+      "note": "no access to tasks on inactive contracts",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "task",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "contractStatus",
+          "op": "in",
+          "value": "inactive",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "3f3ca0ae53391cc8"
+    },
+    {
+      "cid": "WF7",
+      "policy": "workforce",
+      "prose": "Rule 10: A warehouse operator can only view or complete resource requests assigned to him/her.",
+      "elicitor": "R1",
+      "note": "warehouse operators confined to their own requests",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "complete",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "resourceRequest",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "warehouseOperator",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "=",
+          "value": null,
+          "rattr": "assignedEmployee",
+          "negate": true
+        }
+      ],
+      "fingerprint": "9d22eb627f705726"
+    },
+    {
+      "cid": "WF8",
+      "policy": "workforce",
+      "prose": "Rule 9: All warehouse managers can mark a stock refill request sent to the warehouse as completed.",
+      "elicitor": "R1",
+      "note": "read as: only warehouse managers may mark refills complete",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "markComplete"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "stockRefillRequest",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "warehouseManager",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "2ffadad9099b5451"
+    },
+    {
+      "cid": "WF9",
+      "policy": "workforce",
+      "prose": "Rule 22: Helpdesk Managers can only view work orders.",
+      "elicitor": "R1",
+      "note": "helpdesk managers are view-only",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "delete",
+            "modify"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "workOrder",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "helpdeskManager",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "acad6b37de608695"
+    },
+    {
+      "cid": "WF10",
+      "policy": "workforce",
+      "prose": "Rule 12: Sales managers can only create one-time work orders.",
+      "elicitor": "R1",
+      "note": "sales managers never create recurrent work orders",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "createRecurrentWorkOrder"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "salesManager",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "bf56af9282cce983"
+    }
+  ]
+}

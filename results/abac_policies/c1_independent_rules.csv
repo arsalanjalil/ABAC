@@ -1,0 +1,32 @@
+policy,rule,section,n_elicitors,R1,L1,L2,L3
+edocument,1,eDocs / General,4,unsound,unsound,unsound,unsound
+edocument,3,eDocs / Helpdesk,2,sound,sound,,
+edocument,7,Large Bank / Invoices,4,unsound,unsound,unsound,unsound
+edocument,8,Large Bank / Banking Notes,4,unsound,unsound,unsound,unsound
+edocument,9,Large Bank / Paychecks,4,unsound,unsound,unsound,unsound
+edocument,10,Large Bank / Sales Offers,4,unsound,unsound,unsound,unsound
+edocument,11,Large Bank / Internal Communication with Local Bank Offices,4,unsound,unsound,unsound,unsound
+edocument,12,Large Bank / Audits,2,unsound,,,unsound
+edocument,13,Large Bank Leasing / Traffic Fines,3,unsound,unsound,unsound,
+edocument,14,Large Bank Leasing / Invoices,2,,unsound,unsound,
+edocument,15,Local Bank Offices / Applicable Policies,4,unsound,unsound,unsound,unsound
+edocument,17,ICT Provider / Invoices,4,unsound,unsound,unsound,unsound
+edocument,19,Europe Region / Contracts,4,unsound,unsound,unsound,unsound
+edocument,23,Reseller / Subtenant Document Viewing,1,unsound,,,
+edocument,25,Registered Private Receivers / Applicable Policies,4,sound,vacuous,vacuous,vacuous
+workforce,1,eWorkforce / eWorkforce Helpdesk,4,sound,sound,sound,sound
+workforce,2,eWorkforce / eWorkforce Helpdesk,3,,sound,unsound,unsound
+workforce,5,eWorkforce / Internal Workforce,4,sound,sound,sound,sound
+workforce,6,eWorkforce / Internal Workforce,4,unsound,unsound,unsound,unsound
+workforce,7,eWorkforce / Internal Workforce,1,unsound,,,
+workforce,10,eWorkforce / Internal Warehouse,4,sound,sound,sound,sound
+workforce,12,PowerProtection / Sales Managers,4,unsound,sound,sound,unsound
+workforce,15,PowerProtection / Stock Refill Notifications,4,unsound,sound,sound,sound
+workforce,17,TelCo / Work Orders,3,,vacuous,vacuous,unsound
+workforce,18,TelCo / Work Orders,3,,sound,unsound,unsound
+workforce,19,TelCo / Stock Refill Notifications,4,sound,sound,sound,sound
+workforce,22,Helpdesk Supplier / Helpdesk Managers,4,sound,sound,sound,unsound
+workforce,23,Workforce Supplier / General,3,,unsound,unsound,unsound
+workforce,24,Workforce Supplier / Technicians,3,,unsound,unsound,unsound
+workforce,26,Subcontractor / General,0,,,,
+workforce,27,Subcontractor / Technicians,0,,,,

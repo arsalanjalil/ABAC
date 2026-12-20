@@ -1,0 +1,223 @@
+{
+  "elicitor": "R0",
+  "description": "constructed naive-vocabulary elicitor (vacuity demonstration, Sec. 4.8)",
+  "n_clauses": 6,
+  "clauses": [
+    {
+      "cid": "N1",
+      "policy": "workforce",
+      "prose": "Rule 15: Only members of the Provisioning group can receive stock refill notifications.",
+      "elicitor": "R0",
+      "note": "resource type taken from the prose ('notification'); the object model says stockRefillRequest",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "receive"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "stockRefillNotification",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "group",
+          "op": "in",
+          "value": "provisioning",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "dd54a3e31686a7d9"
+    },
+    {
+      "cid": "N2",
+      "policy": "workforce",
+      "prose": "Rule 19: Only members of Technician Support can receive stock refill notifications.",
+      "elicitor": "R0",
+      "note": "same informal resource type",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "receive"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "stockRefillNotification",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "group",
+          "op": "in",
+          "value": "techSupport",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "3f4c9023229fa7c6"
+    },
+    {
+      "cid": "N3",
+      "policy": "workforce",
+      "prose": "Rule 1: Only helpdesk operators can create work orders ...",
+      "elicitor": "R0",
+      "note": "action taken from the prose ('create'); the vocabulary has createOneTimeWorkOrder / createRecurrentWorkOrder",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "create"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "workOrder",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "helpdeskOperator",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "aa71d666d1b865c3"
+    },
+    {
+      "cid": "N4",
+      "policy": "workforce",
+      "prose": "Rule 12: All sales managers can create work orders.",
+      "elicitor": "R0",
+      "note": "same informal action name",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "create"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "workOrder",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "salesManager",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "ee332d5563dd0c34"
+    },
+    {
+      "cid": "N5",
+      "policy": "healthcare",
+      "prose": "Rule 1: A nurse can add an item in a HR ...",
+      "elicitor": "R0",
+      "note": "resource type spelled out from the prose; the object model says HR",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "addItem"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "healthRecord",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": "nurse",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "1a8c4d09574a1ac8"
+    },
+    {
+      "cid": "N6",
+      "policy": "university",
+      "prose": "Rule 4: A user in registrar's office can read and modify all rosters.",
+      "elicitor": "R0",
+      "note": "both the action ('modify' vs 'write') and the department value are informal",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "modify"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "in",
+          "value": "roster",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "in",
+          "value": "registrarOffice",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "48d6870bb43f90a5"
+    }
+  ]
+}

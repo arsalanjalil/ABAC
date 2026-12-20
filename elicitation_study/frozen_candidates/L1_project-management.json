@@ -1,0 +1,55 @@
+{
+  "frozen_utc": "2026-10-22T13:58:24.372103+00:00",
+  "meta": {
+    "elicitor": "L1",
+    "provider": "isolated agent (Claude Code subagent)",
+    "model": "Claude Opus 5.5",
+    "policy": "project-management",
+    "packet_sha256": "b7b0b7c5222e3f0e536c831cf308c462c51ec34b6678e226e1d2b4113a47000f",
+    "prompt_sha256": "3c20aa2de13e1e7fccd187292360f325fcce7c303f6b329b7b2723db4fcf3e5f",
+    "raw_sha256": "1d1a2321d7da40be8528391bba03da4c591d91de11792b89d8829bf6fb18b9b9",
+    "n_items_returned": 1,
+    "n_clauses_parsed": 1
+  },
+  "clauses": [
+    {
+      "cid": "L1-PM1",
+      "policy": "project-management",
+      "prose": "Specifiying if the task involves proprietary information, which is accessible only to employees (not contractors).",
+      "elicitor": "L1",
+      "note": "Any access (all actions) to a proprietary resource by a non-employee (contractor) is denied; no type guard since the sentence keys on proprietary information.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "read",
+            "request",
+            "setStatus",
+            "write"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "proprietary",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "isEmployee",
+          "op": "in",
+          "value": "True",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "63af04166c0118db"
+    }
+  ]
+}

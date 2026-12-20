@@ -1,0 +1,7 @@
+policy,enumerated,candidates,sound,unsound,vacuous,rejection_rate,cex_min,cex_max
+edocument,600000,17,4,13,0,0.7647,495,6489
+workforce,794250,10,6,4,0,0.4,20,7665
+university,6732,8,5,3,0,0.375,4,30
+project-management,3040,6,4,2,0,0.3333,8,16
+healthcare,1008,8,1,7,0,0.875,4,9
+TOTAL,,49,20,29,0,0.5918,4,7665

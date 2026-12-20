@@ -1,0 +1,143 @@
+[
+  {
+    "cid": "L1-ED1",
+    "prose": "An Unregistered Receiver can only view documents sent to them.",
+    "note": "Unregistered receiver = customer with registered False; any action on a document whose recipients do not include the user is denied.",
+    "guards": [
+      {"kind": "action", "value": ["readMetaInfo", "search", "send", "view"]},
+      {"kind": "user", "attr": "role", "op": "in", "value": "customer"},
+      {"kind": "user", "attr": "registered", "op": "in", "value": "False"},
+      {"kind": "cross", "attr": "uid", "op": "[", "rattr": "recipients", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED2",
+    "prose": "Helpdesk members can only read the content of documents belonging to tenants they are assigned responsible for.",
+    "note": "Reading content = view (meta-info/search stay open per Rule 2); the helpdesk user's tenant stands for the tenant they are responsible for; deny view when tenants differ.",
+    "guards": [
+      {"kind": "action", "value": ["view"]},
+      {"kind": "user", "attr": "role", "op": "in", "value": "helpdesk"},
+      {"kind": "cross", "attr": "tenant", "op": "=", "rattr": "tenant", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED3",
+    "prose": "Only members of the sales department can send, view, or search invoices.",
+    "note": "Large Bank section, so scoped to resource tenant largeBank; deny send/view/search of invoices for anyone outside largeBankSales.",
+    "guards": [
+      {"kind": "action", "value": ["send", "view", "search"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "largeBank"},
+      {"kind": "resource", "attr": "type", "op": "in", "value": "invoice"},
+      {"kind": "user", "attr": "department", "op": "in", "value": "largeBankSales", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED4",
+    "prose": "Only members of the ICT department can send banking notes and view their status.",
+    "note": "Large Bank section (tenant largeBank); viewing status mapped to view; deny send/view of banking notes outside largeBankICT.",
+    "guards": [
+      {"kind": "action", "value": ["send", "view"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "largeBank"},
+      {"kind": "resource", "attr": "type", "op": "in", "value": "bankingNote"},
+      {"kind": "user", "attr": "department", "op": "in", "value": "largeBankICT", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED5",
+    "prose": "Only employees responsible for payrolling can send and view paychecks.",
+    "note": "Large Bank section (tenant largeBank); 'responsible for payrolling' = payrollingPermissions True; deny send/view of paychecks to everyone else.",
+    "guards": [
+      {"kind": "action", "value": ["send", "view"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "largeBank"},
+      {"kind": "resource", "attr": "type", "op": "in", "value": "paycheck"},
+      {"kind": "user", "attr": "payrollingPermissions", "op": "in", "value": "True", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED6",
+    "prose": "Only sales department members can send sales offers.",
+    "note": "Large Bank section (tenant largeBank); deny send of salesOffer outside largeBankSales.",
+    "guards": [
+      {"kind": "action", "value": ["send"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "largeBank"},
+      {"kind": "resource", "attr": "type", "op": "in", "value": "salesOffer"},
+      {"kind": "user", "attr": "department", "op": "in", "value": "largeBankSales", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED7",
+    "prose": "Only the bank office manager can send documents.",
+    "note": "Large Bank 'Internal Communication with Local Bank Offices' section: documents for a largeBankOffice* office; deny send unless position officeManager.",
+    "guards": [
+      {"kind": "action", "value": ["send"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "largeBank"},
+      {"kind": "resource", "attr": "office", "op": "startswith", "value": "largeBankOffice"},
+      {"kind": "user", "attr": "position", "op": "in", "value": "officeManager", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED8",
+    "prose": "Only members of Customer Care can view traffic fines.",
+    "note": "Large Bank Leasing section (tenant largeBankLeasing); the Customer Care department value is hidden by the schema truncation, so it is matched by the suffix 'CustomerCare'.",
+    "guards": [
+      {"kind": "action", "value": ["view"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "largeBankLeasing"},
+      {"kind": "resource", "attr": "type", "op": "in", "value": "trafficFine"},
+      {"kind": "user", "attr": "department", "op": "endswith", "value": "CustomerCare", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED9",
+    "prose": "Only sales users can send invoices.",
+    "note": "Large Bank Leasing section (tenant largeBankLeasing); sales department matched by the suffix 'Sales' (cf. largeBankSales); the second sentence of Rule 14 (manual billing) has no schema action and is omitted.",
+    "guards": [
+      {"kind": "action", "value": ["send"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "largeBankLeasing"},
+      {"kind": "resource", "attr": "type", "op": "in", "value": "invoice"},
+      {"kind": "user", "attr": "department", "op": "endswith", "value": "Sales", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED10",
+    "prose": "Only the secretary and office director can read documents sent to the bank office.",
+    "note": "Local Bank Offices: documents whose office is a largeBankOffice*; deny view unless position is secretary or director.",
+    "guards": [
+      {"kind": "action", "value": ["view"]},
+      {"kind": "resource", "attr": "office", "op": "startswith", "value": "largeBankOffice"},
+      {"kind": "user", "attr": "position", "op": "in", "value": ["secretary", "director"], "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED11",
+    "prose": "Only secretary members can read invoices.",
+    "note": "ICT Provider section (tenant ictProvider); 'secretary members' = department ictProviderSecretary; deny view of invoices to others.",
+    "guards": [
+      {"kind": "action", "value": ["view"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "ictProvider"},
+      {"kind": "resource", "attr": "type", "op": "in", "value": "invoice"},
+      {"kind": "user", "attr": "department", "op": "in", "value": "ictProviderSecretary", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED12",
+    "prose": "Only members of the HR department can send contracts.",
+    "note": "Europe Region section (tenant europeRegion); deny send of contracts outside europeRegionHR.",
+    "guards": [
+      {"kind": "action", "value": ["send"]},
+      {"kind": "resource", "attr": "tenant", "op": "in", "value": "europeRegion"},
+      {"kind": "resource", "attr": "type", "op": "in", "value": "contract"},
+      {"kind": "user", "attr": "department", "op": "in", "value": "europeRegionHR", "negate": true}
+    ]
+  },
+  {
+    "cid": "L1-ED13",
+    "prose": "Registered Private Receivers can only read documents they received.",
+    "note": "Registered private receiver = tenant privateReceiver with registered True; any action on a document whose recipients do not include the user is denied.",
+    "guards": [
+      {"kind": "action", "value": ["readMetaInfo", "search", "send", "view"]},
+      {"kind": "user", "attr": "tenant", "op": "in", "value": "privateReceiver"},
+      {"kind": "user", "attr": "registered", "op": "in", "value": "True"},
+      {"kind": "cross", "attr": "uid", "op": "[", "rattr": "recipients", "negate": true}
+    ]
+  }
+]

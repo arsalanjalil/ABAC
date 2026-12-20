@@ -1,0 +1,12 @@
+[
+  {
+    "cid": "L1-PM1",
+    "prose": "Specifiying if the task involves proprietary information, which is accessible only to employees (not contractors).",
+    "note": "Any access (all actions) to a proprietary resource by a non-employee (contractor) is denied; no type guard since the sentence keys on proprietary information.",
+    "guards": [
+      {"kind": "action", "value": ["read", "request", "setStatus", "write"]},
+      {"kind": "resource", "attr": "proprietary", "op": "in", "value": "True"},
+      {"kind": "user", "attr": "isEmployee", "op": "in", "value": "True", "negate": true}
+    ]
+  }
+]

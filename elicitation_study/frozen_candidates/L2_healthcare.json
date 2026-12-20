@@ -1,0 +1,15 @@
+{
+  "frozen_utc": "2026-10-22T13:58:25.073858+00:00",
+  "meta": {
+    "elicitor": "L2",
+    "provider": "isolated agent (Claude Code subagent)",
+    "model": "Claude Sonnet 5.5",
+    "policy": "healthcare",
+    "packet_sha256": "379cadb8cc3e43f7aefc4a05e6f40ddb3c98bc53520182ddaec75ee1ba28e419",
+    "prompt_sha256": "0fa8126014f1ffb6c92ac3e2f6ba3e6ea2625f2cbca936ddd14b279a1ccbb36a",
+    "raw_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "n_items_returned": 0,
+    "n_clauses_parsed": 0
+  },
+  "clauses": []
+}

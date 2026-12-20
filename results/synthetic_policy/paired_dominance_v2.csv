@@ -1,0 +1,25 @@
+learner,comparison,metric,mean_diff,lo,hi,p,sig
+gbdt,hybrid+shield - shield,FP,-0.00036,-0.00047,-0.00024,1e-05,True
+gbdt,hybrid+shield - shield,FNG,-0.01814,-0.02058,-0.01597,0.0,True
+gbdt,hybrid+shield - shield,macroF1,0.00423,0.00246,0.00629,0.00062,True
+gbdt,hybrid+shield - shield,residual,-0.00766,-0.01022,-0.00511,2e-05,True
+gbdt,shield - raw,FP,-0.01298,-0.01415,-0.01194,0.0,True
+gbdt,shield - raw,FNG,0.01107,0.00741,0.01509,3e-05,True
+gbdt,shield - raw,macroF1,0.01824,0.0115,0.02425,2e-05,True
+gbdt,shield - raw,residual,0.0,0.0,0.0,,False
+gbdt,conformal@0.02+shield - conformal@0.02,FP,-0.00865,-0.00947,-0.00779,0.0,True
+gbdt,conformal@0.02+shield - conformal@0.02,FNG,0.00338,0.00065,0.00616,0.03381,True
+gbdt,conformal@0.02+shield - conformal@0.02,macroF1,0.22694,0.22202,0.23167,0.0,True
+gbdt,conformal@0.02+shield - conformal@0.02,residual,0.0,0.0,0.0,,False
+rf,hybrid+shield - shield,FP,-0.00196,-0.0024,-0.00154,0.0,True
+rf,hybrid+shield - shield,FNG,-0.00748,-0.00914,-0.00595,0.0,True
+rf,hybrid+shield - shield,macroF1,0.01185,0.00901,0.01426,0.0,True
+rf,hybrid+shield - shield,residual,-0.02995,-0.03754,-0.02292,0.0,True
+rf,shield - raw,FP,-0.04008,-0.04194,-0.03851,0.0,True
+rf,shield - raw,FNG,0.07279,0.06833,0.07705,0.0,True
+rf,shield - raw,macroF1,-0.01506,-0.0188,-0.01127,0.0,True
+rf,shield - raw,residual,0.0,0.0,0.0,,False
+rf,conformal@0.02+shield - conformal@0.02,FP,-0.00884,-0.00994,-0.00787,0.0,True
+rf,conformal@0.02+shield - conformal@0.02,FNG,-0.00663,-0.01214,-0.00084,0.03961,True
+rf,conformal@0.02+shield - conformal@0.02,macroF1,0.20504,0.20029,0.21015,0.0,True
+rf,conformal@0.02+shield - conformal@0.02,residual,0.0,0.0,0.0,,False

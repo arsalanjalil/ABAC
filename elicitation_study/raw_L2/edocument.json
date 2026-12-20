@@ -1,0 +1,423 @@
+[
+ {
+  "cid": "L2-ED1a",
+  "prose": "An Unregistered Receiver can only view documents sent to them.",
+  "note": "unregistered user viewing a doc where uid not in recipients ('[' = user value contained in resource set)",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "view"
+    ]
+   },
+   {
+    "kind": "user",
+    "attr": "registered",
+    "op": "eq",
+    "value": "False"
+   },
+   {
+    "kind": "cross",
+    "attr": "uid",
+    "op": "[",
+    "rattr": "recipients",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED1b",
+  "prose": "An Unregistered Receiver can only view documents sent to them.",
+  "note": "unregistered user may do nothing other than view",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "readMetaInfo",
+     "search",
+     "send"
+    ]
+   },
+   {
+    "kind": "user",
+    "attr": "registered",
+    "op": "eq",
+    "value": "False"
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED7",
+  "prose": "Only members of the sales department can send, view, or search invoices.",
+  "note": "Large Bank; non-Sales departments denied",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "send",
+     "view",
+     "search"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "type",
+    "op": "in",
+    "value": "invoice"
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "largeBank"
+   },
+   {
+    "kind": "user",
+    "attr": "department",
+    "op": "endswith",
+    "value": "Sales",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED8",
+  "prose": "Only members of the ICT department can send banking notes and view their status.",
+  "note": "Large Bank",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "send",
+     "view"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "type",
+    "op": "in",
+    "value": "bankingNote"
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "largeBank"
+   },
+   {
+    "kind": "user",
+    "attr": "department",
+    "op": "endswith",
+    "value": "ICT",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED9",
+  "prose": "Only employees responsible for payrolling can send and view paychecks.",
+  "note": "Large Bank; payrollingPermissions must be True",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "send",
+     "view"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "type",
+    "op": "in",
+    "value": "paycheck"
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "largeBank"
+   },
+   {
+    "kind": "user",
+    "attr": "payrollingPermissions",
+    "op": "eq",
+    "value": "True",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED10",
+  "prose": "Only sales department members can send sales offers.",
+  "note": "Large Bank",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "send"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "type",
+    "op": "in",
+    "value": "salesOffer"
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "largeBank"
+   },
+   {
+    "kind": "user",
+    "attr": "department",
+    "op": "endswith",
+    "value": "Sales",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED11",
+  "prose": "Only the bank office manager can send documents.",
+  "note": "Large Bank",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "send"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "largeBank"
+   },
+   {
+    "kind": "user",
+    "attr": "position",
+    "op": "eq",
+    "value": "officeManager",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED13",
+  "prose": "Only members of Customer Care can view traffic fines.",
+  "note": "Large Bank Leasing",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "view"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "type",
+    "op": "in",
+    "value": "trafficFine"
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "largeBankLeasing"
+   },
+   {
+    "kind": "user",
+    "attr": "department",
+    "op": "endswith",
+    "value": "CustomerCare",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED14",
+  "prose": "Only sales users can send invoices.",
+  "note": "Large Bank Leasing",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "send"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "type",
+    "op": "in",
+    "value": "invoice"
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "largeBankLeasing"
+   },
+   {
+    "kind": "user",
+    "attr": "department",
+    "op": "endswith",
+    "value": "Sales",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED15",
+  "prose": "Only the secretary and office director can read documents sent to the bank office.",
+  "note": "view on docs in a bank office; only secretary/director allowed",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "view"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "office",
+    "op": "startswith",
+    "value": "largeBankOffice"
+   },
+   {
+    "kind": "user",
+    "attr": "position",
+    "op": "in",
+    "value": [
+     "secretary",
+     "director"
+    ],
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED17",
+  "prose": "Only secretary members can read invoices.",
+  "note": "ICT Provider",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "view"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "type",
+    "op": "in",
+    "value": "invoice"
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "ictProvider"
+   },
+   {
+    "kind": "user",
+    "attr": "position",
+    "op": "eq",
+    "value": "secretary",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED19",
+  "prose": "Only members of the HR department can send contracts.",
+  "note": "Europe Region",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "send"
+    ]
+   },
+   {
+    "kind": "resource",
+    "attr": "type",
+    "op": "in",
+    "value": "contract"
+   },
+   {
+    "kind": "resource",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "europeRegion"
+   },
+   {
+    "kind": "user",
+    "attr": "department",
+    "op": "endswith",
+    "value": "HR",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED25a",
+  "prose": "Registered Private Receivers can only read documents they received.",
+  "note": "private receivers viewing non-received docs",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "view"
+    ]
+   },
+   {
+    "kind": "user",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "privateReceiver"
+   },
+   {
+    "kind": "user",
+    "attr": "registered",
+    "op": "eq",
+    "value": "True"
+   },
+   {
+    "kind": "cross",
+    "attr": "uid",
+    "op": "[",
+    "rattr": "recipients",
+    "negate": true
+   }
+  ]
+ },
+ {
+  "cid": "L2-ED25b",
+  "prose": "Registered Private Receivers can only read documents they received.",
+  "note": "private receivers may only read",
+  "guards": [
+   {
+    "kind": "action",
+    "value": [
+     "readMetaInfo",
+     "search",
+     "send"
+    ]
+   },
+   {
+    "kind": "user",
+    "attr": "tenant",
+    "op": "eq",
+    "value": "privateReceiver"
+   },
+   {
+    "kind": "user",
+    "attr": "registered",
+    "op": "eq",
+    "value": "True"
+   }
+  ]
+ }
+]

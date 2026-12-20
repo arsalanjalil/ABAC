@@ -1,0 +1,466 @@
+{
+  "frozen_utc": "2026-10-22T13:58:26.296988+00:00",
+  "meta": {
+    "elicitor": "L3",
+    "provider": "isolated agent (Claude Code subagent)",
+    "model": "Claude Haiku 5.5",
+    "policy": "edocument",
+    "packet_sha256": "d48ac1db09e0397dca4be3bc6472fdc3111a0993143026292d4463d73023d4f7",
+    "prompt_sha256": "0bc833ab11c99bce9ca29a45723775da9a723492e851dbdcba8b8da5174ec484",
+    "raw_sha256": "65e852f958c578536dbe6d96eade568b4b369e98a0efa5c0446fead6608bc60c",
+    "n_items_returned": 12,
+    "n_clauses_parsed": 12
+  },
+  "clauses": [
+    {
+      "cid": "L3-ED1",
+      "policy": "edocument",
+      "prose": "An Unregistered Receiver can only view documents sent to them.",
+      "elicitor": "L3",
+      "note": "Unregistered = registered False; view denied unless uid is in recipients (cross op ] read as element-of).",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "registered",
+          "op": "eq",
+          "value": "False",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "]",
+          "value": null,
+          "rattr": "recipients",
+          "negate": true
+        }
+      ],
+      "fingerprint": "9d81ec53ee2ff079"
+    },
+    {
+      "cid": "L3-ED2",
+      "policy": "edocument",
+      "prose": "Application admins can view documents that are not confidential.",
+      "elicitor": "L3",
+      "note": "Scope restriction read as prohibiting admin view of confidential documents.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "role",
+          "op": "eq",
+          "value": "admin",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "isConfidential",
+          "op": "eq",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "71975f9b87c35ac7"
+    },
+    {
+      "cid": "L3-ED3",
+      "policy": "edocument",
+      "prose": "Only members of the sales department can send, view, or search invoices.",
+      "elicitor": "L3",
+      "note": "Sales dept taken as largeBankSales (Large Bank section; schema value list truncated in file).",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "search",
+            "send",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "eq",
+          "value": "invoice",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "eq",
+          "value": "largeBankSales",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "8a1f83d6c06cb310"
+    },
+    {
+      "cid": "L3-ED4",
+      "policy": "edocument",
+      "prose": "Only members of the ICT department can send banking notes and view their status.",
+      "elicitor": "L3",
+      "note": "ICT = largeBankICT; 'view their status' mapped to readMetaInfo; 'send' kept as send.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "readMetaInfo",
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "eq",
+          "value": "bankingNote",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "eq",
+          "value": "largeBankICT",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "1522a7e7920c7e26"
+    },
+    {
+      "cid": "L3-ED5",
+      "policy": "edocument",
+      "prose": "Only employees responsible for payrolling can send and view paychecks.",
+      "elicitor": "L3",
+      "note": "Only the payrollingPermissions conjunct is a single guard; the employee conjunct is omitted (sound subset).",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send",
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "eq",
+          "value": "paycheck",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "payrollingPermissions",
+          "op": "eq",
+          "value": "True",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "41ecb64aba9d6359"
+    },
+    {
+      "cid": "L3-ED6",
+      "policy": "edocument",
+      "prose": "Only sales department members can send sales offers.",
+      "elicitor": "L3",
+      "note": "Sales = largeBankSales; type salesOffer.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "eq",
+          "value": "salesOffer",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "eq",
+          "value": "largeBankSales",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "93287fdc99b7a3d1"
+    },
+    {
+      "cid": "L3-ED7",
+      "policy": "edocument",
+      "prose": "Only the bank office manager can send documents.",
+      "elicitor": "L3",
+      "note": "Bank office manager = position officeManager; no resource guard since documents are unrestricted.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "eq",
+          "value": "officeManager",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "ecb7da40fd773ec2"
+    },
+    {
+      "cid": "L3-ED8",
+      "policy": "edocument",
+      "prose": "Audit department members can read all invoices, offers, and documents except those containing personal information.",
+      "elicitor": "L3",
+      "note": "Exception read as prohibiting largeBankAudit members from viewing personal-info documents.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "eq",
+          "value": "largeBankAudit",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "containsPersonalInfo",
+          "op": "eq",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        }
+      ],
+      "fingerprint": "a2a94df26cf8fe1f"
+    },
+    {
+      "cid": "L3-ED9",
+      "policy": "edocument",
+      "prose": "Only the secretary and office director can read documents sent to the bank office.",
+      "elicitor": "L3",
+      "note": "Bank office = largeBankOffice1-10 (all shown in schema); read = view; secretary/director = positions.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "office",
+          "op": "in",
+          "value": [
+            "largeBankOffice1",
+            "largeBankOffice10",
+            "largeBankOffice2",
+            "largeBankOffice3",
+            "largeBankOffice4",
+            "largeBankOffice5",
+            "largeBankOffice6",
+            "largeBankOffice7",
+            "largeBankOffice8",
+            "largeBankOffice9"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "in",
+          "value": [
+            "director",
+            "secretary"
+          ],
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "e7f8f9c6f1527785"
+    },
+    {
+      "cid": "L3-ED10",
+      "policy": "edocument",
+      "prose": "Only secretary members can read invoices.",
+      "elicitor": "L3",
+      "note": "Secretary = position secretary; type invoice; ICT Provider heading not added as a guard.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "eq",
+          "value": "invoice",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "position",
+          "op": "eq",
+          "value": "secretary",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "4ed39882d1e64017"
+    },
+    {
+      "cid": "L3-ED11",
+      "policy": "edocument",
+      "prose": "Only members of the HR department can send contracts.",
+      "elicitor": "L3",
+      "note": "Under Europe Region heading, HR department = europeRegionHR; type contract.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "send"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "resource",
+          "attr": "type",
+          "op": "eq",
+          "value": "contract",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "department",
+          "op": "eq",
+          "value": "europeRegionHR",
+          "rattr": "",
+          "negate": true
+        }
+      ],
+      "fingerprint": "2c71a53856eb7e32"
+    },
+    {
+      "cid": "L3-ED12",
+      "policy": "edocument",
+      "prose": "Registered Private Receivers can only read documents they received.",
+      "elicitor": "L3",
+      "note": "Registered private receiver = tenant privateReceiver and registered True; denied unless uid in recipients.",
+      "guards": [
+        {
+          "kind": "action",
+          "attr": "",
+          "op": "in",
+          "value": [
+            "view"
+          ],
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "tenant",
+          "op": "eq",
+          "value": "privateReceiver",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "user",
+          "attr": "registered",
+          "op": "eq",
+          "value": "True",
+          "rattr": "",
+          "negate": false
+        },
+        {
+          "kind": "cross",
+          "attr": "uid",
+          "op": "]",
+          "value": null,
+          "rattr": "recipients",
+          "negate": true
+        }
+      ],
+      "fingerprint": "140a96c3ebf118b7"
+    }
+  ]
+}

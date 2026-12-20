@@ -1,0 +1,9 @@
+elicitor,policy,candidates,sound,unsound,vacuous,rejection_rate,ci95_lo,ci95_hi
+R0,healthcare,1,0,0,1,0.0,0.0,0.975
+R0,university,1,0,0,1,0.0,0.0,0.975
+R0,workforce,4,0,0,4,0.0,0.0,0.6024
+R1,edocument,17,4,13,0,0.7647,0.501,0.9319
+R1,healthcare,8,1,7,0,0.875,0.4735,0.9968
+R1,project-management,6,4,2,0,0.3333,0.0433,0.7772
+R1,university,8,5,3,0,0.375,0.0852,0.7551
+R1,workforce,10,6,4,0,0.4,0.1216,0.7376

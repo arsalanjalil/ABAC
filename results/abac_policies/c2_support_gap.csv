@@ -1,0 +1,5 @@
+policy,candidates,minority_class,n_minority,n_majority,minority_frac,median_support_minority,median_support_majority,support_ratio,max_support_majority
+edocument,278162,permit,993,277169,0.00357,13.0,412.0,31.692,199735
+university,8059,permit,10,8049,0.001241,12.0,40.0,3.333,6552
+project-management,3503,permit,140,3363,0.039966,16.0,152.0,9.5,2976
+workforce,17140,permit,9,17131,0.000525,11.0,800.0,72.727,199919

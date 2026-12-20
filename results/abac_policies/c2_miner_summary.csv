@@ -1,0 +1,6 @@
+selection_rule,degenerate,rate,mean_minority_rules,mean_informative_mass
+support,12/12,1.0,0.0,0.0
+confidence_support_tb,12/12,1.0,0.0,0.1602
+confidence_lowsupp_tb,5/12,0.4167,8.9,0.8097
+lift,3/12,0.25,152.5,0.3098
+class_balanced,0/12,0.0,90.6,0.1588

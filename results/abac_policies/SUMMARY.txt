@@ -1,0 +1,261 @@
+
+==============================================================================
+PARSE VALIDATION  (against published ABAC Lab statistics)
+==============================================================================
+  edocument             600,000 tuples  32,961 permit   tuples=True permit=True
+  workforce             794,250 tuples  15,858 permit   tuples=True
+  university              6,732 tuples     168 permit   tuples=True
+  project-management      3,040 tuples     101 permit   tuples=True
+  healthcare              1,008 tuples      43 permit   tuples=True permit=True
+
+==============================================================================
+C1  HARD-DENY SOUNDNESS  (per policy, elicitor R1)
+==============================================================================
+  edocument            enum=  600000 cand= 17 sound=  4 unsound= 13 vac=  0 rate=0.7647 cex=495-6489
+  workforce            enum=  794250 cand= 10 sound=  6 unsound=  4 vac=  0 rate=   0.4 cex=20-7665
+  university           enum=    6732 cand=  8 sound=  5 unsound=  3 vac=  0 rate= 0.375 cex=4-30
+  project-management   enum=    3040 cand=  6 sound=  4 unsound=  2 vac=  0 rate=0.3333 cex=8-16
+  healthcare           enum=    1008 cand=  8 sound=  1 unsound=  7 vac=  0 rate= 0.875 cex=4-9
+  TOTAL                enum=         cand= 49 sound= 20 unsound= 29 vac=  0 rate=0.5918 cex=4-7665
+
+==============================================================================
+C1  REJECTION RATE BY CLAUSE PROVENANCE  (the primary C1 result)
+==============================================================================
+  Only the explicit-restriction stratum isolates the local/global
+  scope mismatch; the other strata bundle an independent elicitation
+  error into the verdict and are reported apart, never pooled.
+  explicit-restriction     n= 23 unsound= 16 rate=0.6957 [0.4708, 0.8679]  cex=20-7665
+  inferred-exclusivity     n= 12 unsound=  7 rate=0.5833 [0.2767, 0.8483]  cex=4-605
+  inferred-necessity       n= 11 unsound=  5 rate=0.4545 [0.1675, 0.7662]  cex=4-16
+  silence                  n=  2 unsound=  1 rate=   0.5 [0.0126, 0.9874]  cex=4-4
+  repair                   n=  1 unsound=  0 rate=   0.0 [0.0, 0.975]
+  ALL (excl. repairs)      n= 48 unsound= 29 rate=0.6042 [0.4527, 0.7423]
+  mechanism stratum        n= 23 unsound= 16 rate=0.6957 [0.4708, 0.8679]
+  elicitation-error strata n= 25 unsound= 13 rate=  0.52 [0.3131, 0.722]
+
+==============================================================================
+C1  PER POLICY x STRATUM
+==============================================================================
+  The three Xu-Stoller policies contain no explicit restriction
+  statement in their prose at all, so the mechanism cannot be
+  exercised on them: every rejection there is an elicitation error.
+  edocument            enum= 600,000  explicit=12/14  other= 1/2   explicit cex=495-6489
+  workforce            enum= 794,250  explicit= 4/9   other= 0/1   explicit cex=20-7665
+  university           enum=   6,732  explicit= 0/0   other= 3/8 
+  project-management   enum=   3,040  explicit= 0/0   other= 2/6 
+  healthcare           enum=   1,008  explicit= 0/0   other= 7/8 
+
+==============================================================================
+C1  PER-ELICITOR RATE  (exact Clopper-Pearson 95% CI)
+==============================================================================
+  R0    n=  6 sound=  0 unsound=  0 vacuous=  6 rate=   0.0 [0.0, 0.4593]
+  R1    n= 49 sound= 20 unsound= 29 vacuous=  0 rate=0.5918 [0.4421, 0.73]
+
+==============================================================================
+C1  SCOPE SENSITIVITY  (one-conjunct broadenings of sound clauses)
+==============================================================================
+  healthcare           variants=  2 unsound=  2 cex=18-25
+  university           variants= 15 unsound= 11 cex=4-56
+  project-management   variants= 12 unsound=  7 cex=8-45
+  edocument            variants= 11 unsound=  8 cex=101-16202
+  workforce            variants= 19 unsound= 12 cex=16-11727
+  TOTAL                variants= 59 unsound= 40 (68%)
+
+==============================================================================
+C1  VACUITY  (elicitor R0, naive prose vocabulary)
+==============================================================================
+  6 clauses, all coverage=0 and all pass the soundness check: 6/6 vacuous
+
+==============================================================================
+C1  LEXICAL REPRODUCTION OF THE MECHANISM STRATUM
+==============================================================================
+  rule: sentence contains only|except|unless   agreement 46/46   (explicit 23/23)
+
+==============================================================================
+C1  INDEPENDENT BLIND ELICITATION  (mechanism stratum, Table IV)
+==============================================================================
+  R1  author             unsound= 16/23  rate=0.6957 [0.4708, 0.8679]
+  L1  Claude Opus 5.5    unsound= 18/36  rate=0.5 [0.3292, 0.6708]
+  L2  Claude Sonnet 5.5  unsound= 22/38  rate=0.5789 [0.4082, 0.7369]
+  L3  Claude Haiku 5.5   unsound= 23/35  rate=0.6571 [0.4779, 0.8087]
+  pooled L1-L3: {'n': 109, 'unsound': 63, 'rate': 0.578, 'ci': [0.4796, 0.672]}
+  Fleiss kappa (identification, 31 sentences): 0.416; unsound for every elicitor: 15
+  R1  edocument  unchecked H denies 0.515579 of granted requests
+  R1  workforce  unchecked H denies 0.548493 of granted requests
+  L1  edocument  unchecked H denies 0.159279 of granted requests
+  L1  workforce  unchecked H denies 0.54597 of granted requests
+  L2  edocument  unchecked H denies 0.265162 of granted requests
+  L2  workforce  unchecked H denies 0.593265 of granted requests
+  L3  edocument  unchecked H denies 0.702285 of granted requests
+  L3  workforce  unchecked H denies 0.779543 of granted requests
+
+==============================================================================
+C1  COUNTEREXAMPLE ATTRIBUTION  (mechanism stratum, all elicitors)
+==============================================================================
+  own_rule_frac            0.0336   (77 clauses, 137454 counterexamples)
+  cross_subsection_frac    0.8613   (77 clauses, 137454 counterexamples)
+  cross_section_frac       0.6248   (77 clauses, 137454 counterexamples)
+
+==============================================================================
+C2  EXACT BINOMIAL TAILS  (eps=0.15, minconf=0.90, Prop. 2)
+==============================================================================
+  grid                                       n=     36  tail=    0.190551  log10 Hoeffding=-0.0782
+  grid                                       n=    200  tail=   0.0254734  log10 Hoeffding=-0.4343
+  grid                                       n=  1,000  tail= 2.03897e-06  log10 Hoeffding=-2.1715
+  edocument median permit-effect candidate   n=     13  tail=    0.398277  log10 Hoeffding=-0.0282
+  edocument median deny-effect candidate     n=    412  tail=  0.00168144  log10 Hoeffding=-0.8946
+  edocument max deny-effect candidate        n=199,735  tail= (underflow)  log10 Hoeffding=-433.719
+
+==============================================================================
+C2  MINORITY-SUPPORT GAP  (the precondition)
+==============================================================================
+  edocument            cands=278,162 minority=  993 (0.357%) median support 13.0 vs 412.0  (x31.692)
+  university           cands=  8,059 minority=   10 (0.124%) median support 12.0 vs 40.0  (x3.333)
+  project-management   cands=  3,503 minority=  140 (3.997%) median support 16.0 vs 152.0  (x9.5)
+  workforce            cands= 17,140 minority=    9 (0.052%) median support 11.0 vs 800.0  (x72.727)
+
+==============================================================================
+C2  SELECTION-RULE DEGENERACY  (4 policies x 3 caps = 12 cells)
+==============================================================================
+  support                   12/12  rate=  1.0  minority/cell=   0.0  inf_mass=0.0
+  confidence_support_tb     12/12  rate=  1.0  minority/cell=   0.0  inf_mass=0.1602
+  confidence_lowsupp_tb      5/12  rate=0.4167  minority/cell=   8.9  inf_mass=0.8097
+  lift                       3/12  rate= 0.25  minority/cell= 152.5  inf_mass=0.3098
+  class_balanced             0/12  rate=  0.0  minority/cell=  90.6  inf_mass=0.1588
+
+==============================================================================
+C2  CONFIDENCE CEILING UNDER STRUCTURED NOISE  (eps=0.15, 10 seeds)
+==============================================================================
+  symmetric              mean_conf= 0.8491 sd= 0.0028 retained@0.90= 0.071 support_shift=0.2785  (holds)
+  class_dependent        mean_conf= 0.8494 sd= 0.0028 retained@0.90= 0.073 support_shift=0.2866  (holds)
+  attribute_dependent    mean_conf= 0.8561 sd=  0.002 retained@0.90=0.1575 support_shift=0.5975  (holds)
+  block_correlated       mean_conf= 0.8541 sd=  0.018 retained@0.90= 0.299 support_shift=0.7458  (holds)
+
+==============================================================================
+C2  BLOCK-CORRELATION SWEEP  (how correlated before (ii) vanishes)
+==============================================================================
+  subject      block_rate= 0.15 n_blocks=  500 sd_conf= 0.0028 shift=0.2884  (holds)
+  subject      block_rate=  0.3 n_blocks=  500 sd_conf= 0.0104 shift=0.5778  (holds)
+  subject      block_rate=  0.5 n_blocks=  500 sd_conf= 0.0172 shift=0.7176  (holds)
+  subject      block_rate= 0.75 n_blocks=  500 sd_conf= 0.0212 shift= 0.732  (holds)
+  subject      block_rate=  1.0 n_blocks=  500 sd_conf= 0.0159 shift=0.7912  (weak)
+  subject/8    block_rate= 0.15 n_blocks=   63 sd_conf= 0.0019 shift=0.3211  (holds)
+  subject/8    block_rate=  0.3 n_blocks=   63 sd_conf= 0.0267 shift=0.6437  (holds)
+  subject/8    block_rate=  0.5 n_blocks=   63 sd_conf= 0.0271 shift=0.8373  (weak)
+  subject/8    block_rate= 0.75 n_blocks=   63 sd_conf= 0.0511 shift=0.8137  (weak)
+  subject/8    block_rate=  1.0 n_blocks=   63 sd_conf= 0.0827 shift=0.7982  (weak)
+  subject/64   block_rate= 0.15 n_blocks=    8 sd_conf= 0.0019 shift=0.2961  (holds)
+  subject/64   block_rate=  0.3 n_blocks=    8 sd_conf= 0.0678 shift=0.8782  (weak)
+  subject/64   block_rate=  0.5 n_blocks=    8 sd_conf= 0.1103 shift=0.7613  (weak)
+  subject/64   block_rate= 0.75 n_blocks=    8 sd_conf= 0.1255 shift=0.9165  (weak)
+  subject/64   block_rate=  1.0 n_blocks=    8 sd_conf= 0.1061 shift=0.9134  (weak)
+
+==============================================================================
+C2  PUBLISHED-MINER REFERENCE ARM  (the control for the degeneracy result)
+==============================================================================
+  edocument            base=0.0549 ref_rules=  35
+      default-deny (total)  permit-F1=0.9337 deny-F1=0.9964  informative mass = 0 -> no routing decision
+      open-world (abstain)  covered=0.0481 permit-F1=   1.0 deny-F1=   0.0 one-class=True
+      cap-and-rank/support  permit-F1=   0.0 deny-F1=0.9718 one-class=True
+  university           base= 0.025 ref_rules=  10
+      default-deny (total)  permit-F1=0.9299 deny-F1=0.9983  informative mass = 0 -> no routing decision
+      open-world (abstain)  covered=0.0217 permit-F1=   1.0 deny-F1=   0.0 one-class=True
+      cap-and-rank/support  permit-F1=   0.0 deny-F1=0.9874 one-class=True
+  project-management   base=0.0332 ref_rules=   8
+      default-deny (total)  permit-F1=0.8652 deny-F1=0.9959  informative mass = 0 -> no routing decision
+      open-world (abstain)  covered=0.0253 permit-F1=   1.0 deny-F1=   0.0 one-class=True
+      cap-and-rank/support  permit-F1=   0.0 deny-F1=0.9831 one-class=True
+  workforce            base=0.0197 ref_rules=   1
+      default-deny (total)  permit-F1=0.0056 deny-F1=0.9901  informative mass = 0 -> no routing decision
+      open-world (abstain)  covered=0.0001 permit-F1=   1.0 deny-F1=   0.0 one-class=True
+      cap-and-rank/support  permit-F1=   0.0 deny-F1=0.9901 one-class=True
+
+==============================================================================
+C3  CONTRAST BY SELECTION RULE  (E-Document, balanced learner)
+==============================================================================
+  Both additive losses. Routing to rules is justified only if BOTH
+  contrasts are negative: a one-class rule set is trivially perfect
+  on the loss its single class cannot incur.
+  support                  DEGENERATE  deny_f1=0.9714 permit_f1=   0.0
+      FNG  m_G=   0.0 r_C=     1.0 l_C= 0.05804 contrast=  0.94196 [0.931944, 0.949798]
+      FP   m_N=   0.0 r_C=     0.0 l_C=0.302558 contrast=-0.302558 [-0.311685, -0.293876]
+      VERDICT: metric-dependent
+  confidence_support_tb    non-degen   deny_f1=0.9899 permit_f1=0.1791
+      FNG  m_G=0.930867 r_C=0.869919 l_C=0.148425 contrast= 0.721494 [0.639509, 0.795879]
+      FP   m_N=0.839052 r_C=     0.0 l_C=0.187596 contrast=-0.187596 [-0.196898, -0.178173]
+      VERDICT: metric-dependent
+  confidence_lowsupp_tb    non-degen   deny_f1=0.9713 permit_f1= 0.133
+      FNG  m_G=0.926586 r_C= 0.91744 l_C=0.105384 contrast= 0.812057 [0.75858, 0.859287]
+      FP   m_N=0.929923 r_C=0.003381 l_C=0.333314 contrast=-0.329933 [-0.348065, -0.31032]
+      VERDICT: metric-dependent
+  lift                     DEGENERATE  deny_f1=   0.0 permit_f1=0.7658
+      FNG  m_G=0.121982 r_C=     0.0 l_C=0.047587 contrast=-0.047587 [-0.060399, -0.038135]
+      FP   m_N=0.968186 r_C=     1.0 l_C=0.714751 contrast= 0.285249 [0.264188, 0.307922]
+      VERDICT: metric-dependent
+  class_balanced           non-degen   deny_f1=0.9311 permit_f1=0.8521
+      FNG  m_G=0.256978 r_C=0.010581 l_C=0.044036 contrast=-0.033455 [-0.049481, -0.019909]
+      FP   m_N=0.879466 r_C=0.124773 l_C=0.240089 contrast=-0.115316 [-0.126886, -0.104118]
+      VERDICT: route-to-rules
+
+==============================================================================
+C3  NOISE SENSITIVITY OF THE VERDICT  (balanced learner)
+==============================================================================
+  eps=  0.0 support          FNG=  0.97563 [0.96911, 0.9808]  FP= -0.11438 [-0.11902, -0.11029]  metric-dependent
+  eps=  0.0 class_balanced   FNG=  -0.0103 [-0.01647, -0.00568]  FP=  0.00392 [0.00291, 0.00493]  metric-dependent
+  eps= 0.02 support          FNG=  0.96937 [0.96388, 0.97457]  FP= -0.18161 [-0.18564, -0.17752]  metric-dependent
+  eps= 0.02 class_balanced   FNG= -0.01719 [-0.02249, -0.01193]  FP= -0.04318 [-0.05774, -0.03111]  route-to-rules
+  eps= 0.05 support          FNG=  0.96221 [0.95206, 0.96985]  FP=  -0.2206 [-0.22459, -0.21679]  metric-dependent
+  eps= 0.05 class_balanced   FNG= -0.02336 [-0.03343, -0.01514]  FP= -0.06935 [-0.0783, -0.06113]  route-to-rules
+  eps=  0.1 support          FNG=  0.95203 [0.94585, 0.95831]  FP= -0.26817 [-0.27513, -0.26209]  metric-dependent
+  eps=  0.1 class_balanced   FNG= -0.03092 [-0.03739, -0.02423]  FP= -0.10022 [-0.11719, -0.08371]  route-to-rules
+  eps= 0.15 support          FNG=  0.94256 [0.9318, 0.95173]  FP= -0.30608 [-0.31282, -0.29967]  metric-dependent
+  eps= 0.15 class_balanced   FNG= -0.02837 [-0.0379, -0.01932]  FP= -0.12118 [-0.14013, -0.10248]  route-to-rules
+  eps= 0.25 support          FNG=  0.91147 [0.90238, 0.92044]  FP= -0.37483 [-0.38255, -0.36678]  metric-dependent
+  eps= 0.25 class_balanced   FNG= -0.00865 [-0.02477, 0.00783]  FP= -0.06586 [-0.09146, -0.03943]  metric-dependent
+
+==============================================================================
+C3  LEARNER FAIRNESS  (is the contrast a strawman artefact?)
+==============================================================================
+  default          thr=   0.5 learnerF1=  0.587 hybridF1= 0.8685 r_C= 0.01245 l_C= 0.87424
+      FNG= -0.86178 [-0.87994, -0.84292]  FP=  0.12497 [0.10917, 0.1417]  
+  balanced         thr=   0.5 learnerF1= 0.5474 hybridF1= 0.5592 r_C= 0.01245 l_C= 0.03943
+      FNG= -0.02698 [-0.03468, -0.01933]  FP= -0.10786 [-0.12584, -0.09073]  RULES (both losses)
+  tuned            thr=0.2549 learnerF1= 0.7087 hybridF1= 0.7369 r_C= 0.01245 l_C= 0.19274
+      FNG= -0.18029 [-0.21725, -0.14282]  FP=  0.02805 [0.00994, 0.0463]  
+  balanced+tuned   thr=0.5819 learnerF1=  0.699 hybridF1= 0.7295 r_C= 0.01245 l_C= 0.20948
+      FNG= -0.19703 [-0.23696, -0.16049]  FP=  0.03346 [0.01704, 0.05023]  
+
+==============================================================================
+C3  REPLICATION ON WORKFORCE  (L=2, class-balanced learner)
+==============================================================================
+  support                  FNG=0.968565 [0.962141, 0.974667]  FP=-0.198198 [-0.206469, -0.190284]  metric-dependent
+  confidence_support_tb    FNG=0.73687 [0.661519, 0.809573]  FP=-0.149111 [-0.159537, -0.138043]  metric-dependent
+  confidence_lowsupp_tb    FNG=0.737842 [0.660663, 0.812511]  FP=-0.150012 [-0.160448, -0.13863]  metric-dependent
+  lift                     FNG=0.348181 [0.272302, 0.424492]  FP=-0.145941 [-0.156095, -0.134473]  metric-dependent
+  class_balanced           FNG=0.348181 [0.272302, 0.424492]  FP=-0.145941 [-0.156095, -0.134473]  metric-dependent
+
+==============================================================================
+COMPOSED SYSTEM ON REAL POLICIES  (class-balanced learner, 20 seeds)
+==============================================================================
+  edoc      learner                        FP=0.302558 FNG=0.05804 H_grant=0.414649
+  edoc      learner+shield                 FP=0.283859 FNG=0.05804 H_grant=0.0
+  edoc      learner+shield(unchecked H)    FP=0.079884 FNG=0.538031 H_grant=0.0
+  edoc      hybrid                         FP=0.288363 FNG=0.033174 H_grant=0.395414
+  edoc      hybrid+shield                  FP=0.270531 FNG=0.033174 H_grant=0.0
+  edoc      hybrid+shield(unchecked H)     FP=0.077044 FNG=0.522131 H_grant=0.0
+  edoc      conformal@0.01                 FP=0.009708 FNG=0.69513 H_grant=0.002127
+  edoc      conformal@0.01+shield          FP=0.009609 FNG=0.69513 H_grant=0.0
+  workforce learner                        FP=0.198198 FNG=0.031435 H_grant=0.210526
+  workforce learner+shield                 FP=0.164277 FNG=0.031435 H_grant=0.0
+  workforce learner+shield(unchecked H)    FP=0.158348 FNG=0.580019 H_grant=0.0
+  workforce hybrid                         FP=0.18674 FNG=0.045796 H_grant=0.198435
+  workforce hybrid+shield                  FP=0.15476 FNG=0.045796 H_grant=0.0
+  workforce hybrid+shield(unchecked H)     FP=0.149002 FNG=0.590165 H_grant=0.0
+  workforce conformal@0.01                 FP=0.00997 FNG=0.221442 H_grant=0.001855
+  workforce conformal@0.01+shield          FP=0.009671 FNG=0.221442 H_grant=0.0
+
+==============================================================================
+C3  DECOMPOSITION IDENTITY
+==============================================================================
+  rows=200   largest |delta_obs - delta_pred| = 6.592e-17
+
